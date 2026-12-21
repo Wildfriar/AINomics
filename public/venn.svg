@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="Four overlapping circles labelled Artificial Intelligence, Data Science, Finance and Economics, with AINomics at the centre">
+  <defs>
+    <radialGradient id="g-ai" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#0096FF" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#0066CC" stop-opacity=".85"/>
+    </radialGradient>
+    <radialGradient id="g-ds" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00FF88" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#00D4A8" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#009970" stop-opacity=".85"/>
+    </radialGradient>
+    <radialGradient id="g-fi" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFEE00" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#FFC107" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#FF8A00" stop-opacity=".85"/>
+    </radialGradient>
+    <radialGradient id="g-ec" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF3EE8" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#FF2B6B" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#CC0040" stop-opacity=".85"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Black backdrop so the circles pop; transparent corners handled by page bg -->
+  <rect width="1000" height="1000" fill="#0A0A0A"/>
+
+  <!-- Four circles, screen-blended for vivid mixing -->
+  <g style="mix-blend-mode:screen" filter="url(#glow)">
+    <!-- AI (top-left) -->
+    <circle cx="370" cy="370" r="290" fill="url(#g-ai)"/>
+    <!-- Data Science (top-right) -->
+    <circle cx="630" cy="370" r="290" fill="url(#g-ds)"/>
+    <!-- Finance (bottom-left) -->
+    <circle cx="370" cy="630" r="290" fill="url(#g-fi)"/>
+    <!-- Economics (bottom-right) -->
+    <circle cx="630" cy="630" r="290" fill="url(#g-ec)"/>
+  </g>
+
+  <!-- Bright rim strokes for definition on dark -->
+  <g fill="none" stroke-width="2.5" style="mix-blend-mode:screen" opacity=".85">
+    <circle cx="370" cy="370" r="290" stroke="#66F0FF"/>
+    <circle cx="630" cy="370" r="290" stroke="#66FFB8"/>
+    <circle cx="370" cy="630" r="290" stroke="#FFEE66"/>
+    <circle cx="630" cy="630" r="290" stroke="#FF88E8"/>
+  </g>
+
+  <!-- Centre pill -->
+  <g transform="translate(500 500)">
+    <ellipse rx="130" ry="46" fill="#0A0A0A" stroke="#00FF88" stroke-width="2"/>
+    <ellipse rx="130" ry="46" fill="none" stroke="#00FF88" stroke-width="2" opacity=".35" filter="url(#soft)"/>
+    <text text-anchor="middle" y="12" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="40" fill="#00FF88" style="letter-spacing:-.5px">AINomics</text>
+  </g>
+
+  <!-- Circle labels, bright & crisp -->
+  <g font-family="Red Hat Text, -apple-system, Helvetica Neue, Arial, sans-serif" font-weight="700" text-anchor="middle" font-size="26" fill="#F5FCFF">
+    <text x="265" y="255">Artificial</text>
+    <text x="265" y="287">Intelligence</text>
+    <text x="735" y="272">Data Science</text>
+    <text x="265" y="738">Finance</text>
+    <text x="735" y="738">Economics</text>
+  </g>
+</svg>
