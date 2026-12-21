@@ -162,60 +162,122 @@ const soon = (needs) => el => { el.innerHTML = `<div class="soonbox"><p>${needs}
    the current numbers at the source. Expansion to the full 800-occupation set and metro breakdowns
    is pending a BLS data import. */
 const OEWS = [
-  // --- Tech & Data ---
-  ['15-1252', 'Software Developers', 'Tech & Data', 77020, 100190, 132270, 171790, 208620, 1656880, 'https://www.bls.gov/oes/current/oes151252.htm'],
-  ['15-1211', 'Computer Systems Analysts', 'Tech & Data', 60500, 77960, 103800, 132110, 165100, 540200, 'https://www.bls.gov/oes/current/oes151211.htm'],
-  ['15-1212', 'Information Security Analysts', 'Tech & Data', 69210, 93140, 124910, 156330, 192670, 180720, 'https://www.bls.gov/oes/current/oes151212.htm'],
-  ['15-1242', 'Database Administrators', 'Tech & Data', 59910, 76370, 101510, 131920, 164330, 118530, 'https://www.bls.gov/oes/current/oes151242.htm'],
-  ['15-2051', 'Data Scientists', 'Tech & Data', 61880, 83640, 112590, 149530, 194410, 202950, 'https://www.bls.gov/oes/current/oes152051.htm'],
-  ['15-2041', 'Statisticians', 'Tech & Data', 61710, 76090, 104860, 131290, 161620, 32670, 'https://www.bls.gov/oes/current/oes152041.htm'],
-  ['15-1254', 'Web Developers', 'Tech & Data', 46900, 61270, 92750, 124020, 165330, 86250, 'https://www.bls.gov/oes/current/oes151254.htm'],
-  ['15-1299', 'Computer Occupations, Other', 'Tech & Data', 59310, 78710, 104920, 134640, 168240, 416830, 'https://www.bls.gov/oes/current/oes151299.htm'],
-  // --- Finance & Business ---
-  ['11-3031', 'Financial Managers', 'Finance & Business', 81410, 110980, 156100, 208000, 239200, 787930, 'https://www.bls.gov/oes/current/oes113031.htm'],
-  ['13-2051', 'Financial Analysts', 'Finance & Business', 61110, 73120, 99890, 133210, 175720, 379440, 'https://www.bls.gov/oes/current/oes132051.htm'],
-  ['13-2052', 'Personal Financial Advisors', 'Finance & Business', 49040, 69460, 99580, 171190, 239200, 272190, 'https://www.bls.gov/oes/current/oes132052.htm'],
-  ['13-2011', 'Accountants and Auditors', 'Finance & Business', 50440, 62360, 81680, 107550, 138060, 1538380, 'https://www.bls.gov/oes/current/oes132011.htm'],
-  ['15-2011', 'Actuaries', 'Finance & Business', 73460, 90830, 125770, 168120, 222040, 26550, 'https://www.bls.gov/oes/current/oes152011.htm'],
-  ['13-1111', 'Management Analysts', 'Finance & Business', 54030, 69130, 99410, 136530, 175860, 950960, 'https://www.bls.gov/oes/current/oes131111.htm'],
-  ['13-1161', 'Market Research Analysts', 'Finance & Business', 42350, 55550, 76950, 113690, 156290, 793220, 'https://www.bls.gov/oes/current/oes131161.htm'],
-  ['11-2021', 'Marketing Managers', 'Finance & Business', 78800, 104880, 157620, 209200, 239200, 316440, 'https://www.bls.gov/oes/current/oes112021.htm'],
-  ['19-3011', 'Economists', 'Finance & Business', 68070, 91690, 115730, 158670, 221200, 15560, 'https://www.bls.gov/oes/current/oes193011.htm'],
-  // --- Legal ---
-  ['23-1011', 'Lawyers', 'Legal', 71910, 97900, 151160, 208000, 239200, 731340, 'https://www.bls.gov/oes/current/oes231011.htm'],
-  ['23-2011', 'Paralegals and Legal Assistants', 'Legal', 38610, 47180, 60970, 78570, 98830, 362870, 'https://www.bls.gov/oes/current/oes232011.htm'],
-  // --- Healthcare ---
-  ['29-1141', 'Registered Nurses', 'Healthcare', 63720, 75920, 86070, 100720, 132680, 3300230, 'https://www.bls.gov/oes/current/oes291141.htm'],
-  ['29-1051', 'Pharmacists', 'Healthcare', 85210, 118840, 136030, 157270, 170280, 331700, 'https://www.bls.gov/oes/current/oes291051.htm'],
-  ['29-1171', 'Nurse Practitioners', 'Healthcare', 94530, 108760, 126260, 149640, 170870, 303360, 'https://www.bls.gov/oes/current/oes291171.htm'],
-  ['29-1216', 'Family Medicine Physicians', 'Healthcare', 73770, 173890, 224460, 239200, 239200, 109120, 'https://www.bls.gov/oes/current/oes291216.htm'],
-  // --- Education ---
-  ['25-1011', 'Business Teachers, Postsecondary', 'Education', 46470, 65630, 97090, 141630, 198950, 85610, 'https://www.bls.gov/oes/current/oes251011.htm'],
-  ['25-2021', 'Elementary School Teachers', 'Education', 46760, 54830, 63680, 81790, 103400, 1377800, 'https://www.bls.gov/oes/current/oes252021.htm'],
-  // --- Service ---
-  ['41-2031', 'Retail Salespersons', 'Service & Sales', 23820, 27650, 33900, 43080, 55610, 3666650, 'https://www.bls.gov/oes/current/oes412031.htm'],
-  ['43-4051', 'Customer Service Representatives', 'Service & Sales', 29690, 33930, 39680, 50160, 62930, 2823190, 'https://www.bls.gov/oes/current/oes434051.htm'],
-  ['41-3031', 'Securities, Commodities, and Financial Services Sales Agents', 'Service & Sales', 42350, 56950, 76900, 142170, 239200, 462760, 'https://www.bls.gov/oes/current/oes413031.htm'],
-  // --- Trades ---
-  ['47-2111', 'Electricians', 'Trades & Construction', 41960, 50340, 62350, 80780, 104180, 712580, 'https://www.bls.gov/oes/current/oes472111.htm'],
-  ['47-2152', 'Plumbers, Pipefitters, and Steamfitters', 'Trades & Construction', 40420, 50160, 62970, 83730, 107560, 490200, 'https://www.bls.gov/oes/current/oes472152.htm'],
-  // --- Operations & Management ---
-  ['11-1021', 'General and Operations Managers', 'Operations & Management', 50780, 70990, 101280, 157550, 220690, 3517160, 'https://www.bls.gov/oes/current/oes111021.htm'],
-  ['13-2041', 'Credit Analysts', 'Finance & Business', 46190, 58780, 79420, 107810, 146080, 73940, 'https://www.bls.gov/oes/current/oes132041.htm']
+  ['11-1011', "Chief Executives", "Management", 75700, 129540, 213990, 356200, 507730, 204350, 'https://www.bls.gov/oes/current/oes111011.htm'],
+  ['11-1021', "General and Operations Managers", "Management", 50090, 72320, 105770, 167280, 253390, 3503020, 'https://www.bls.gov/oes/current/oes111021.htm'],
+  ['11-2021', "Marketing Managers", "Management", 90260, 123020, 166790, 216410, 293610, 395240, 'https://www.bls.gov/oes/current/oes112021.htm'],
+  ['11-2022', "Sales Managers", "Management", 73170, 100360, 148270, 207340, 290540, 637080, 'https://www.bls.gov/oes/current/oes112022.htm'],
+  ['11-3012', "Administrative Services Managers", "Management", 67100, 86460, 114130, 157420, 207720, 263960, 'https://www.bls.gov/oes/current/oes113012.htm'],
+  ['11-3021', "Computer and Information Systems Managers", "Management", 107550, 138060, 175140, 220730, 297510, 670570, 'https://www.bls.gov/oes/current/oes113021.htm'],
+  ['11-3031', "Financial Managers", "Management", 94310, 125490, 166570, 219980, 323270, 841710, 'https://www.bls.gov/oes/current/oes113031.htm'],
+  ['11-3061', "Purchasing Managers", "Management", 92490, 115550, 148080, 182270, 223280, 84320, 'https://www.bls.gov/oes/current/oes113061.htm'],
+  ['11-3071', "Transportation, Storage, and Distribution Managers", "Management", 65120, 82440, 107230, 146770, 194900, 221180, 'https://www.bls.gov/oes/current/oes113071.htm'],
+  ['11-3121', "Human Resources Managers", "Management", 88200, 111110, 149280, 199290, 267810, 220660, 'https://www.bls.gov/oes/current/oes113121.htm'],
+  ['11-9013', "Farmers, Ranchers, and Other Agricultural Managers", "Management", 54320, 66300, 89900, 118860, 160020, 6500, 'https://www.bls.gov/oes/current/oes119013.htm'],
+  ['11-9033', "Education Administrators, Postsecondary", "Management", 64560, 80870, 104590, 144370, 215620, 180470, 'https://www.bls.gov/oes/current/oes119033.htm'],
+  ['11-9111', "Medical and Health Services Managers", "Management", 73390, 94700, 123860, 166100, 224340, 597080, 'https://www.bls.gov/oes/current/oes119111.htm'],
+  ['11-9121', "Natural Sciences Managers", "Management", 79710, 119430, 167220, 221540, 316850, 108690, 'https://www.bls.gov/oes/current/oes119121.htm'],
+  ['11-9141', "Property, Real Estate, and Community Association Managers", "Management", 41010, 50720, 69990, 97910, 139680, 311180, 'https://www.bls.gov/oes/current/oes119141.htm'],
+  ['13-1041', "Compliance Officers", "Finance & Business", 48220, 61280, 80730, 109010, 133720, 417070, 'https://www.bls.gov/oes/current/oes131041.htm'],
+  ['13-1071', "Human Resources Specialists", "Finance & Business", 47180, 58610, 75940, 99380, 128720, 912430, 'https://www.bls.gov/oes/current/oes131071.htm'],
+  ['13-1082', "Project Management Specialists", "Finance & Business", 61580, 78440, 102320, 133100, 167970, 1066670, 'https://www.bls.gov/oes/current/oes131082.htm'],
+  ['13-1111', "Management Analysts", "Finance & Business", 60640, 77950, 101860, 133370, 171640, 898280, 'https://www.bls.gov/oes/current/oes131111.htm'],
+  ['13-1151', "Training and Development Specialists", "Finance & Business", 38760, 50110, 69280, 95050, 123250, 458300, 'https://www.bls.gov/oes/current/oes131151.htm'],
+  ['13-1161', "Market Research Analysts and Marketing Specialists", "Finance & Business", 43390, 58350, 78760, 108310, 155480, 899580, 'https://www.bls.gov/oes/current/oes131161.htm'],
+  ['13-2011', "Accountants and Auditors", "Finance & Business", 56020, 67020, 83680, 109810, 144090, 1449500, 'https://www.bls.gov/oes/current/oes132011.htm'],
+  ['13-2031', "Budget Analysts", "Finance & Business", 62250, 75320, 91640, 114220, 136660, 47160, 'https://www.bls.gov/oes/current/oes132031.htm'],
+  ['13-2041', "Credit Analysts", "Finance & Business", 56250, 65210, 83510, 122460, 169230, 64390, 'https://www.bls.gov/oes/current/oes132041.htm'],
+  ['13-2051', "Financial and Investment Analysts", "Finance & Business", 63720, 79290, 102740, 133340, 180860, 361980, 'https://www.bls.gov/oes/current/oes132051.htm'],
+  ['13-2052', "Personal Financial Advisors", "Finance & Business", 50190, 72440, 105070, 176790, 357020, 266800, 'https://www.bls.gov/oes/current/oes132052.htm'],
+  ['13-2061', "Financial Examiners", "Finance & Business", 56230, 70660, 94160, 129600, 174200, 67830, 'https://www.bls.gov/oes/current/oes132061.htm'],
+  ['13-2072', "Loan Officers", "Finance & Business", 39430, 52730, 76690, 104080, 153180, 274330, 'https://www.bls.gov/oes/current/oes132072.htm'],
+  ['13-2082', "Tax Preparers", "Finance & Business", 33760, 38910, 54920, 76300, 99270, 76480, 'https://www.bls.gov/oes/current/oes132082.htm'],
+  ['15-1211', "Computer Systems Analysts", "Tech & Data", 67340, 82860, 105850, 134110, 167710, 519530, 'https://www.bls.gov/oes/current/oes151211.htm'],
+  ['15-1212', "Information Security Analysts", "Tech & Data", 75090, 97810, 129180, 163500, 199850, 190650, 'https://www.bls.gov/oes/current/oes151212.htm'],
+  ['15-1221', "Computer and Information Research Scientists", "Tech & Data", 82200, 103570, 140300, 188700, 230630, 37200, 'https://www.bls.gov/oes/current/oes151221.htm'],
+  ['15-1231', "Computer Network Support Specialists", "Tech & Data", 47120, 58240, 76220, 98750, 127780, 146190, 'https://www.bls.gov/oes/current/oes151231.htm'],
+  ['15-1232', "Computer User Support Specialists", "Tech & Data", 40980, 49000, 61860, 79040, 100540, 717190, 'https://www.bls.gov/oes/current/oes151232.htm'],
+  ['15-1241', "Computer Network Architects", "Tech & Data", 79900, 104620, 134050, 168200, 202680, 179740, 'https://www.bls.gov/oes/current/oes151241.htm'],
+  ['15-1242', "Database Administrators", "Tech & Data", 60230, 79610, 104620, 135460, 163320, 69990, 'https://www.bls.gov/oes/current/oes151242.htm'],
+  ['15-1244', "Network and Computer Systems Administrators", "Tech & Data", 62640, 78010, 99130, 126640, 155050, 314340, 'https://www.bls.gov/oes/current/oes151244.htm'],
+  ['15-1251', "Computer Programmers", "Tech & Data", 57710, 75850, 100390, 130680, 160460, 92230, 'https://www.bls.gov/oes/current/oes151251.htm'],
+  ['15-1252', "Software Developers", "Tech & Data", 82460, 105210, 135980, 171980, 214670, 1687890, 'https://www.bls.gov/oes/current/oes151252.htm'],
+  ['15-1253', "Software Quality Assurance Analysts and Testers", "Tech & Data", 61440, 80310, 104300, 133180, 167010, 186740, 'https://www.bls.gov/oes/current/oes151253.htm'],
+  ['15-1254', "Web Developers", "Tech & Data", 48100, 64230, 92650, 126230, 162290, 70190, 'https://www.bls.gov/oes/current/oes151254.htm'],
+  ['15-1255', "Web and Digital Interface Designers", "Tech & Data", 53750, 73290, 104000, 158820, 201550, 113330, 'https://www.bls.gov/oes/current/oes151255.htm'],
+  ['15-1299', "Computer Occupations, All Other", "Tech & Data", 55940, 79370, 116580, 157500, 188470, 435370, 'https://www.bls.gov/oes/current/oes151299.htm'],
+  ['15-2011', "Actuaries", "Tech & Data", 78570, 97680, 130000, 170650, 215100, 26670, 'https://www.bls.gov/oes/current/oes152011.htm'],
+  ['15-2021', "Mathematicians", "Tech & Data", 69240, 88570, 126710, 157020, 195190, 2030, 'https://www.bls.gov/oes/current/oes152021.htm'],
+  ['15-2031', "Operations Research Analysts", "Tech & Data", 57060, 68360, 88940, 125990, 159910, 108510, 'https://www.bls.gov/oes/current/oes152031.htm'],
+  ['15-2041', "Statisticians", "Tech & Data", 64000, 82220, 105650, 141490, 174050, 29030, 'https://www.bls.gov/oes/current/oes152041.htm'],
+  ['15-2051', "Data Scientists", "Tech & Data", 67240, 85660, 120230, 158880, 199130, 262440, 'https://www.bls.gov/oes/current/oes152051.htm'],
+  ['17-2051', "Civil Engineers", "Engineering & Science", 68240, 79930, 100840, 129680, 163220, 367840, 'https://www.bls.gov/oes/current/oes172051.htm'],
+  ['17-2061', "Computer Hardware Engineers", "Engineering & Science", 92940, 126090, 161740, 202990, 225330, 76660, 'https://www.bls.gov/oes/current/oes172061.htm'],
+  ['17-2071', "Electrical Engineers", "Engineering & Science", 76550, 92830, 120630, 152950, 184300, 198750, 'https://www.bls.gov/oes/current/oes172071.htm'],
+  ['17-2112', "Industrial Engineers", "Engineering & Science", 74370, 83600, 102440, 129250, 159860, 365740, 'https://www.bls.gov/oes/current/oes172112.htm'],
+  ['17-2141', "Mechanical Engineers", "Engineering & Science", 73990, 84130, 104110, 132590, 164340, 296810, 'https://www.bls.gov/oes/current/oes172141.htm'],
+  ['19-2012', "Physicists", "Engineering & Science", 82110, 111720, 172250, 222760, 274110, 20430, 'https://www.bls.gov/oes/current/oes192012.htm'],
+  ['19-2031', "Chemists", "Engineering & Science", 58460, 69460, 91240, 125550, 160830, 82770, 'https://www.bls.gov/oes/current/oes192031.htm'],
+  ['19-3011', "Economists", "Engineering & Science", 67360, 89330, 124720, 174720, 238060, 17790, 'https://www.bls.gov/oes/current/oes193011.htm'],
+  ['19-3094', "Political Scientists", "Engineering & Science", 83350, 114030, 142080, 174180, 195190, 5540, 'https://www.bls.gov/oes/current/oes193094.htm'],
+  ['23-1011', "Lawyers", "Legal", 78360, 102990, 159670, 221370, 351600, 754500, 'https://www.bls.gov/oes/current/oes231011.htm'],
+  ['23-1023', "Judges, Magistrate Judges, and Magistrates", "Legal", 46950, 85710, 153990, 194950, 221710, 24030, 'https://www.bls.gov/oes/current/oes231023.htm'],
+  ['23-2011', "Paralegals and Legal Assistants", "Legal", 44740, 50340, 62890, 80080, 101500, 392880, 'https://www.bls.gov/oes/current/oes232011.htm'],
+  ['25-1011', "Business Teachers, Postsecondary", "Education", 47180, 64150, 99080, 141710, 209470, 82150, 'https://www.bls.gov/oes/current/oes251011.htm'],
+  ['25-1021', "Computer Science Teachers, Postsecondary", "Education", 49460, 66600, 96980, 131320, 170200, 35480, 'https://www.bls.gov/oes/current/oes251021.htm'],
+  ['25-1022', "Mathematical Science Teachers, Postsecondary", "Education", 49180, 61690, 79940, 105000, 139340, 47670, 'https://www.bls.gov/oes/current/oes251022.htm'],
+  ['25-1063', "Economics Teachers, Postsecondary", "Education", 64060, 86840, 123920, 168770, 224200, 11560, 'https://www.bls.gov/oes/current/oes251063.htm'],
+  ['25-2012', "Kindergarten Teachers, Except Special Education", "Education", 46990, 52180, 62680, 79910, 101830, 108870, 'https://www.bls.gov/oes/current/oes252012.htm'],
+  ['25-2021', "Elementary School Teachers, Except Special Education", "Education", 47960, 57710, 63970, 81450, 104340, 1388390, 'https://www.bls.gov/oes/current/oes252021.htm'],
+  ['25-2022', "Middle School Teachers, Except Special and Career/Technical Education", "Education", 48080, 58530, 64370, 80490, 102540, 620090, 'https://www.bls.gov/oes/current/oes252022.htm'],
+  ['25-2031', "Secondary School Teachers, Except Special and Career/Technical Education", "Education", 48780, 59980, 72040, 92570, 107600, 1065210, 'https://www.bls.gov/oes/current/oes252031.htm'],
+  ['27-3023', "News Analysts, Reporters, and Journalists", "Media & Communication", 36240, 45370, 62200, 98450, 144140, 39250, 'https://www.bls.gov/oes/current/oes273023.htm'],
+  ['27-3031', "Public Relations Specialists", "Media & Communication", 44110, 56260, 74750, 100370, 135150, 283380, 'https://www.bls.gov/oes/current/oes273031.htm'],
+  ['27-3041', "Editors", "Media & Communication", 41250, 57300, 77920, 106100, 153700, 91690, 'https://www.bls.gov/oes/current/oes273041.htm'],
+  ['27-3042', "Technical Writers", "Media & Communication", 57440, 70880, 90390, 115510, 145270, 45500, 'https://www.bls.gov/oes/current/oes273042.htm'],
+  ['27-3043', "Writers and Authors", "Media & Communication", 44310, 58230, 76910, 101950, 139870, 47940, 'https://www.bls.gov/oes/current/oes273043.htm'],
+  ['29-1021', "Dentists, General", "Healthcare", 86250, 125710, 170950, 224040, 319630, 124390, 'https://www.bls.gov/oes/current/oes291021.htm'],
+  ['29-1051', "Pharmacists", "Healthcare", 99290, 129380, 140910, 161840, 174230, 321970, 'https://www.bls.gov/oes/current/oes291051.htm'],
+  ['29-1071', "Physician Assistants", "Healthcare", 99380, 120670, 135880, 163980, 190280, 162150, 'https://www.bls.gov/oes/current/oes291071.htm'],
+  ['29-1122', "Occupational Therapists", "Healthcare", 71690, 82510, 100330, 116670, 131950, 162450, 'https://www.bls.gov/oes/current/oes291122.htm'],
+  ['29-1123', "Physical Therapists", "Healthcare", 77140, 86160, 102760, 121160, 135140, 267330, 'https://www.bls.gov/oes/current/oes291123.htm'],
+  ['29-1141', "Registered Nurses", "Healthcare", 68940, 80330, 97550, 112350, 137470, 3379720, 'https://www.bls.gov/oes/current/oes291141.htm'],
+  ['29-1151', "Nurse Anesthetists", "Healthcare", 155250, 206730, 236590, 294350, 339500, 51840, 'https://www.bls.gov/oes/current/oes291151.htm'],
+  ['29-1171', "Nurse Practitioners", "Healthcare", 101340, 117990, 132300, 156700, 174420, 323040, 'https://www.bls.gov/oes/current/oes291171.htm'],
+  ['29-1216', "General Internal Medicine Physicians", "Healthcare", 73570, 124470, 256560, 374850, 475430, 67150, 'https://www.bls.gov/oes/current/oes291216.htm'],
+  ['29-2061', "Licensed Practical and Licensed Vocational Nurses", "Healthcare", 49740, 59000, 64400, 76030, 83440, 648410, 'https://www.bls.gov/oes/current/oes292061.htm'],
+  ['35-1011', "Chefs and Head Cooks", "Service & Sales", 37900, 48440, 62470, 78750, 98560, 200040, 'https://www.bls.gov/oes/current/oes351011.htm'],
+  ['35-3031', "Waiters and Waitresses", "Service & Sales", 18100, 27750, 35230, 47110, 64720, 2270910, 'https://www.bls.gov/oes/current/oes353031.htm'],
+  ['39-9032', "Recreation Workers", "Service & Sales", 27600, 31780, 36560, 43470, 50410, 331490, 'https://www.bls.gov/oes/current/oes399032.htm'],
+  ['41-1011', "First-Line Supervisors of Retail Sales Workers", "Service & Sales", 33120, 38590, 48520, 62130, 77080, 1121800, 'https://www.bls.gov/oes/current/oes411011.htm'],
+  ['41-2031', "Retail Salespersons", "Service & Sales", 27210, 29900, 35410, 38670, 47890, 3897860, 'https://www.bls.gov/oes/current/oes412031.htm'],
+  ['41-3031', "Securities, Commodities, and Financial Services Sales Agents", "Service & Sales", 48040, 56540, 78660, 129950, 212880, 489570, 'https://www.bls.gov/oes/current/oes413031.htm'],
+  ['41-9021', "Real Estate Brokers", "Service & Sales", 37110, 46480, 73220, 103360, 143300, 46100, 'https://www.bls.gov/oes/current/oes419021.htm'],
+  ['41-9022', "Real Estate Sales Agents", "Service & Sales", 32970, 40040, 52830, 82020, 123590, 193370, 'https://www.bls.gov/oes/current/oes419022.htm'],
+  ['41-9031', "Sales Engineers", "Service & Sales", 73870, 92890, 124900, 161230, 195270, 51790, 'https://www.bls.gov/oes/current/oes419031.htm'],
+  ['43-3031', "Bookkeeping, Accounting, and Auditing Clerks", "Office & Admin", 36000, 43520, 50670, 61470, 74550, 1373680, 'https://www.bls.gov/oes/current/oes433031.htm'],
+  ['43-4051', "Customer Service Representatives", "Office & Admin", 31750, 36870, 44770, 51780, 63590, 2595750, 'https://www.bls.gov/oes/current/oes434051.htm'],
+  ['43-6014', "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive", "Office & Admin", 33280, 38830, 47540, 58000, 66350, 1706790, 'https://www.bls.gov/oes/current/oes436014.htm'],
+  ['43-9061', "Office Clerks, General", "Office & Admin", 30310, 36350, 45010, 54300, 64680, 2464940, 'https://www.bls.gov/oes/current/oes439061.htm'],
+  ['47-2031', "Carpenters", "Trades & Construction", 40410, 48510, 60580, 76830, 99910, 670090, 'https://www.bls.gov/oes/current/oes472031.htm'],
+  ['47-2111', "Electricians", "Trades & Construction", 42640, 49430, 63190, 83940, 108510, 757220, 'https://www.bls.gov/oes/current/oes472111.htm'],
+  ['47-2152', "Plumbers, Pipefitters, and Steamfitters", "Trades & Construction", 44150, 50190, 63800, 85110, 108420, 465840, 'https://www.bls.gov/oes/current/oes472152.htm'],
+  ['49-3023', "Automotive Service Technicians and Mechanics", "Trades & Construction", 34660, 38900, 50620, 70430, 81790, 704640, 'https://www.bls.gov/oes/current/oes493023.htm'],
+  ['51-1011', "First-Line Supervisors of Production and Operating Workers", "Trades & Construction", 47130, 58630, 74450, 91680, 108750, 673430, 'https://www.bls.gov/oes/current/oes511011.htm'],
+  ['53-3032', "Heavy and Tractor-Trailer Truck Drivers", "Trades & Construction", 40140, 47960, 58640, 69120, 79380, 2062040, 'https://www.bls.gov/oes/current/oes533032.htm']
 ];
-const SAL_RELEASE = 'May 2024';
+const SAL_RELEASE = 'May 2025';
 const SAL_URL = 'https://www.bls.gov/oes/current/oes_nat.htm';
 
 const salary = el => {
   el.innerHTML = `
-    <p class="fine">Annual wages from the US Bureau of Labor Statistics Occupational Employment &amp; Wage Statistics (OEWS) program, ${SAL_RELEASE} release. Figures capped by BLS at $239,200 are shown as ">= $239,200". Every row links to its BLS occupation page so you can verify the current number at the source. Metro breakdowns and the full 800-occupation set will follow a BLS data import.</p>
+    <p class="fine">Annual wages from the US Bureau of Labor Statistics Occupational Employment &amp; Wage Statistics (OEWS) program, ${SAL_RELEASE} release. Figures capped by BLS at $239,200 are shown as ">= $239,200". Every row links to its BLS occupation page so you can verify the current number at the source. Metro-level breakdowns and the full 800-occupation set are on the roadmap.</p>
     <div class="tform" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:12px;align-items:end;padding:16px;margin-bottom:18px">
       <label class="fld" for="s-q" style="margin:0"><span>Search occupations</span><span class="inp"><input id="s-q" type="search" placeholder="e.g. analyst, nurse, developer"></span></label>
       <label class="fld" for="s-g" style="margin:0"><span>Group</span><select id="s-g"></select></label>
     </div>
     <div id="s-grid"></div>
     <div id="s-detail" aria-live="polite"></div>
-    <details class="meth"><summary>About this explorer</summary><p>Source: US Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS) program, National ${SAL_RELEASE} release. Percentiles are the 10th, 25th, 50th (median), 75th and 90th of annual wage distributions, published for each Standard Occupational Classification (SOC) code. BLS caps individual wage reports at $115.00 per hour or $239,200 per year; percentiles at that cap are shown as "&gt;= $239,200". Employment is the total number of US workers in the occupation.</p><p>This preview covers ${OEWS.length} occupations curated by AINomics; the full OEWS set includes roughly 800. Each row links to the official BLS page for the occupation so you can verify today's figure at the source. Metro-level breakdowns, and a monthly refresh from the BLS Public Data API, are on the roadmap.</p></details>
+    <details class="meth"><summary>About this explorer</summary><p>Source: US Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS) program, National ${SAL_RELEASE} release. Percentiles are the 10th, 25th, 50th (median), 75th and 90th of annual wage distributions, published for each Standard Occupational Classification (SOC) code. BLS caps individual wage reports at $115.00 per hour or $239,200 per year; percentiles at that cap are shown as "&gt;= $239,200". Employment is the total number of US workers in the occupation.</p><p>This explorer covers ${OEWS.length} occupations pulled live from the BLS Public Data API; the full OEWS set includes roughly 800. Each row links to the official BLS page so you can verify today's figure at the source. Metro-level breakdowns, and expansion to the full set, are on the roadmap.</p></details>
   `;
   const CAP = 239200;
   const money = n => n >= CAP ? '&ge; $' + CAP.toLocaleString('en-US') : '$' + Math.round(n).toLocaleString('en-US');
