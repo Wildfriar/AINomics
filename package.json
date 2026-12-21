@@ -1,0 +1,11 @@
+{
+  "name": "ainomics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AINomics: The Science of Financial and Economic Intelligence.",
+  "scripts": {
+    "dev": "npx serve public -l 3000",
+    "check": "node scripts/validate-news.js",
+    "build": "node scripts/validate-news.js"
+  }
+}
