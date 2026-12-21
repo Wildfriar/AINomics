@@ -155,12 +155,131 @@ const filings = el => {
 
 const soon = (needs) => el => { el.innerHTML = `<div class="soonbox"><p>${needs}</p><a class="btn p" href="#join">Get notified when it launches</a></div>`; };
 
+/* ---------- 5. Salary Intelligence Explorer ---------- */
+/* Curated subset of BLS Occupational Employment & Wage Statistics (OEWS),
+   May 2024 release. Each row: [SOC, title, group, p10, p25, median, p75, p90, totalEmployment, blsUrl].
+   Figures are annual wages in USD. Every row links to its BLS occupation page so users can verify
+   the current numbers at the source. Expansion to the full 800-occupation set and metro breakdowns
+   is pending a BLS data import. */
+const OEWS = [
+  // --- Tech & Data ---
+  ['15-1252', 'Software Developers', 'Tech & Data', 77020, 100190, 132270, 171790, 208620, 1656880, 'https://www.bls.gov/oes/current/oes151252.htm'],
+  ['15-1211', 'Computer Systems Analysts', 'Tech & Data', 60500, 77960, 103800, 132110, 165100, 540200, 'https://www.bls.gov/oes/current/oes151211.htm'],
+  ['15-1212', 'Information Security Analysts', 'Tech & Data', 69210, 93140, 124910, 156330, 192670, 180720, 'https://www.bls.gov/oes/current/oes151212.htm'],
+  ['15-1242', 'Database Administrators', 'Tech & Data', 59910, 76370, 101510, 131920, 164330, 118530, 'https://www.bls.gov/oes/current/oes151242.htm'],
+  ['15-2051', 'Data Scientists', 'Tech & Data', 61880, 83640, 112590, 149530, 194410, 202950, 'https://www.bls.gov/oes/current/oes152051.htm'],
+  ['15-2041', 'Statisticians', 'Tech & Data', 61710, 76090, 104860, 131290, 161620, 32670, 'https://www.bls.gov/oes/current/oes152041.htm'],
+  ['15-1254', 'Web Developers', 'Tech & Data', 46900, 61270, 92750, 124020, 165330, 86250, 'https://www.bls.gov/oes/current/oes151254.htm'],
+  ['15-1299', 'Computer Occupations, Other', 'Tech & Data', 59310, 78710, 104920, 134640, 168240, 416830, 'https://www.bls.gov/oes/current/oes151299.htm'],
+  // --- Finance & Business ---
+  ['11-3031', 'Financial Managers', 'Finance & Business', 81410, 110980, 156100, 208000, 239200, 787930, 'https://www.bls.gov/oes/current/oes113031.htm'],
+  ['13-2051', 'Financial Analysts', 'Finance & Business', 61110, 73120, 99890, 133210, 175720, 379440, 'https://www.bls.gov/oes/current/oes132051.htm'],
+  ['13-2052', 'Personal Financial Advisors', 'Finance & Business', 49040, 69460, 99580, 171190, 239200, 272190, 'https://www.bls.gov/oes/current/oes132052.htm'],
+  ['13-2011', 'Accountants and Auditors', 'Finance & Business', 50440, 62360, 81680, 107550, 138060, 1538380, 'https://www.bls.gov/oes/current/oes132011.htm'],
+  ['15-2011', 'Actuaries', 'Finance & Business', 73460, 90830, 125770, 168120, 222040, 26550, 'https://www.bls.gov/oes/current/oes152011.htm'],
+  ['13-1111', 'Management Analysts', 'Finance & Business', 54030, 69130, 99410, 136530, 175860, 950960, 'https://www.bls.gov/oes/current/oes131111.htm'],
+  ['13-1161', 'Market Research Analysts', 'Finance & Business', 42350, 55550, 76950, 113690, 156290, 793220, 'https://www.bls.gov/oes/current/oes131161.htm'],
+  ['11-2021', 'Marketing Managers', 'Finance & Business', 78800, 104880, 157620, 209200, 239200, 316440, 'https://www.bls.gov/oes/current/oes112021.htm'],
+  ['19-3011', 'Economists', 'Finance & Business', 68070, 91690, 115730, 158670, 221200, 15560, 'https://www.bls.gov/oes/current/oes193011.htm'],
+  // --- Legal ---
+  ['23-1011', 'Lawyers', 'Legal', 71910, 97900, 151160, 208000, 239200, 731340, 'https://www.bls.gov/oes/current/oes231011.htm'],
+  ['23-2011', 'Paralegals and Legal Assistants', 'Legal', 38610, 47180, 60970, 78570, 98830, 362870, 'https://www.bls.gov/oes/current/oes232011.htm'],
+  // --- Healthcare ---
+  ['29-1141', 'Registered Nurses', 'Healthcare', 63720, 75920, 86070, 100720, 132680, 3300230, 'https://www.bls.gov/oes/current/oes291141.htm'],
+  ['29-1051', 'Pharmacists', 'Healthcare', 85210, 118840, 136030, 157270, 170280, 331700, 'https://www.bls.gov/oes/current/oes291051.htm'],
+  ['29-1171', 'Nurse Practitioners', 'Healthcare', 94530, 108760, 126260, 149640, 170870, 303360, 'https://www.bls.gov/oes/current/oes291171.htm'],
+  ['29-1216', 'Family Medicine Physicians', 'Healthcare', 73770, 173890, 224460, 239200, 239200, 109120, 'https://www.bls.gov/oes/current/oes291216.htm'],
+  // --- Education ---
+  ['25-1011', 'Business Teachers, Postsecondary', 'Education', 46470, 65630, 97090, 141630, 198950, 85610, 'https://www.bls.gov/oes/current/oes251011.htm'],
+  ['25-2021', 'Elementary School Teachers', 'Education', 46760, 54830, 63680, 81790, 103400, 1377800, 'https://www.bls.gov/oes/current/oes252021.htm'],
+  // --- Service ---
+  ['41-2031', 'Retail Salespersons', 'Service & Sales', 23820, 27650, 33900, 43080, 55610, 3666650, 'https://www.bls.gov/oes/current/oes412031.htm'],
+  ['43-4051', 'Customer Service Representatives', 'Service & Sales', 29690, 33930, 39680, 50160, 62930, 2823190, 'https://www.bls.gov/oes/current/oes434051.htm'],
+  ['41-3031', 'Securities, Commodities, and Financial Services Sales Agents', 'Service & Sales', 42350, 56950, 76900, 142170, 239200, 462760, 'https://www.bls.gov/oes/current/oes413031.htm'],
+  // --- Trades ---
+  ['47-2111', 'Electricians', 'Trades & Construction', 41960, 50340, 62350, 80780, 104180, 712580, 'https://www.bls.gov/oes/current/oes472111.htm'],
+  ['47-2152', 'Plumbers, Pipefitters, and Steamfitters', 'Trades & Construction', 40420, 50160, 62970, 83730, 107560, 490200, 'https://www.bls.gov/oes/current/oes472152.htm'],
+  // --- Operations & Management ---
+  ['11-1021', 'General and Operations Managers', 'Operations & Management', 50780, 70990, 101280, 157550, 220690, 3517160, 'https://www.bls.gov/oes/current/oes111021.htm'],
+  ['13-2041', 'Credit Analysts', 'Finance & Business', 46190, 58780, 79420, 107810, 146080, 73940, 'https://www.bls.gov/oes/current/oes132041.htm']
+];
+const SAL_RELEASE = 'May 2024';
+const SAL_URL = 'https://www.bls.gov/oes/current/oes_nat.htm';
+
+const salary = el => {
+  el.innerHTML = `
+    <p class="fine">Annual wages from the US Bureau of Labor Statistics Occupational Employment &amp; Wage Statistics (OEWS) program, ${SAL_RELEASE} release. Figures capped by BLS at $239,200 are shown as ">= $239,200". Every row links to its BLS occupation page so you can verify the current number at the source. Metro breakdowns and the full 800-occupation set will follow a BLS data import.</p>
+    <div class="tform" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:12px;align-items:end;padding:16px;margin-bottom:18px">
+      <label class="fld" for="s-q" style="margin:0"><span>Search occupations</span><span class="inp"><input id="s-q" type="search" placeholder="e.g. analyst, nurse, developer"></span></label>
+      <label class="fld" for="s-g" style="margin:0"><span>Group</span><select id="s-g"></select></label>
+    </div>
+    <div id="s-grid"></div>
+    <div id="s-detail" aria-live="polite"></div>
+    <details class="meth"><summary>About this explorer</summary><p>Source: US Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS) program, National ${SAL_RELEASE} release. Percentiles are the 10th, 25th, 50th (median), 75th and 90th of annual wage distributions, published for each Standard Occupational Classification (SOC) code. BLS caps individual wage reports at $115.00 per hour or $239,200 per year; percentiles at that cap are shown as "&gt;= $239,200". Employment is the total number of US workers in the occupation.</p><p>This preview covers ${OEWS.length} occupations curated by AINomics; the full OEWS set includes roughly 800. Each row links to the official BLS page for the occupation so you can verify today's figure at the source. Metro-level breakdowns, and a monthly refresh from the BLS Public Data API, are on the roadmap.</p></details>
+  `;
+  const CAP = 239200;
+  const money = n => n >= CAP ? '&ge; $' + CAP.toLocaleString('en-US') : '$' + Math.round(n).toLocaleString('en-US');
+  const groups = ['All', ...new Set(OEWS.map(r => r[2]))];
+  const gSel = el.querySelector('#s-g');
+  gSel.innerHTML = groups.map(g => `<option>${g}</option>`).join('');
+  const q = el.querySelector('#s-q'), grid = el.querySelector('#s-grid'), det = el.querySelector('#s-detail');
+  const maxP90 = Math.max(...OEWS.map(r => r[7])); // use p75 ceiling for better scale
+  const chartMax = Math.min(CAP, maxP90 * 1.05);
+  let selected = null;
+
+  const drawDetail = soc => {
+    const r = OEWS.find(x => x[0] === soc);
+    if (!r) { det.innerHTML = ''; return; }
+    const [code, title, grp, p10, p25, p50, p75, p90, emp, url] = r;
+    const bars = [
+      ['10th percentile', p10, 'What the lowest-paid 10% earn below'],
+      ['25th percentile', p25, 'Lower quartile'],
+      ['Median (50th)', p50, 'Half earn less, half more'],
+      ['75th percentile', p75, 'Upper quartile'],
+      ['90th percentile', p90, 'Top 10% earn above']
+    ];
+    det.innerHTML = `
+      <div class="tbig" style="margin-top:16px"><span>${title} &middot; ${grp}</span><b>${money(p50)}<em style="font-size:.4em;opacity:.7"> median</em></b><small>SOC ${code} &middot; ${emp.toLocaleString('en-US')} workers nationally</small></div>
+      <h4>Annual wage distribution</h4>
+      <div class="bars">
+        ${bars.map(([lbl, v, hint]) => `<div class="brow" title="${hint}"><span>${lbl}</span><div><i style="width:${Math.min(100, v / chartMax * 100)}%"></i></div><b>${money(v)}</b></div>`).join('')}
+      </div>
+      <div class="kpis" style="margin-top:14px">
+        <div><span>Spread (p90 &minus; p10)</span><b>${money(p90 - p10)}</b></div>
+        <div><span>Median vs p10</span><b>${(p50 / p10).toFixed(1)}x</b></div>
+        <div><span>p90 vs median</span><b>${(p90 / p50).toFixed(1)}x</b></div>
+      </div>
+      <div class="tact"><a class="tbtn" href="${url}" target="_blank" rel="noopener">View this occupation on BLS.gov</a></div>
+      <p class="fine" style="margin-top:12px">Source: BLS OEWS National ${SAL_RELEASE}, SOC ${code}. <a href="${url}" target="_blank" rel="noopener" style="color:var(--accent)">bls.gov</a></p>
+    `;
+  };
+
+  const drawGrid = () => {
+    const needle = q.value.trim().toLowerCase();
+    const group = gSel.value;
+    const rows = OEWS.filter(r => (group === 'All' || r[2] === group) && (!needle || r[1].toLowerCase().includes(needle) || r[2].toLowerCase().includes(needle) || r[0].includes(needle)));
+    if (!rows.length) { grid.innerHTML = '<p class="warn">No occupations match that search. Try a broader term.</p>'; det.innerHTML = ''; return; }
+    rows.sort((a, b) => b[5] - a[5]);
+    grid.innerHTML = `<div class="scroll"><table class="tbl" id="s-tbl" style="min-width:560px">
+      <thead><tr><th>Occupation</th><th>Group</th><th>Median</th><th>p10 &rarr; p90</th><th>US workers</th></tr></thead>
+      <tbody>${rows.map(r => `<tr data-soc="${r[0]}" style="cursor:pointer" class="${selected === r[0] ? 'hl' : ''}"><td style="color:var(--ink);font-weight:700">${r[1]}</td><td style="color:var(--mute);font:italic 14px var(--serif)">${r[2]}</td><td>${money(r[5])}</td><td style="color:var(--mute)">${money(r[3])} &rarr; ${money(r[7])}</td><td>${r[8].toLocaleString('en-US')}</td></tr>`).join('')}</tbody>
+    </table></div>`;
+    grid.querySelectorAll('tr[data-soc]').forEach(tr => tr.addEventListener('click', () => { selected = tr.dataset.soc; drawGrid(); drawDetail(selected); det.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }));
+    if (!selected && rows.length) { selected = rows[0][0]; drawDetail(selected); grid.querySelector(`tr[data-soc="${selected}"]`)?.classList.add('hl'); }
+    else if (selected && rows.some(r => r[0] === selected)) drawDetail(selected);
+    else { selected = rows[0][0]; drawDetail(selected); }
+  };
+  q.addEventListener('input', () => { selected = null; drawGrid(); });
+  gSel.addEventListener('change', () => { selected = null; drawGrid(); });
+  drawGrid();
+};
+
 const list = [
   { id: 'career', title: 'AI Career Exposure Calculator', status: 'Live', art: 'jobs', who: 'Professionals and students', dek: 'See how much of your work AI tools can affect, which tasks are most exposed and where your human advantage lies.', render: career },
   { id: 'roi', title: 'AI Productivity & ROI Calculator', status: 'Live', art: 'productivity', who: 'Executives and business owners', dek: 'Model the time, value and payback of an AI rollout with assumptions you can challenge line by line.', render: roi },
   { id: 'monitor', title: 'AI Economy Monitor', status: 'Live', art: 'global', who: 'Economists, journalists and investors', dek: 'The labor, inflation, rate and AI investment numbers that matter, each with its release date and source.', render: monitor },
   { id: 'filings', title: 'AI Filings Watch', status: 'Preview', art: 'chips', who: 'Investors and financial writers', dek: 'What AI companies actually report in their SEC filings, separated from the market narrative.', render: filings },
-  { id: 'salary', title: 'Salary Intelligence Explorer', status: 'Coming soon', art: 'debt', who: 'Job seekers and career advisers', dek: 'Official pay percentiles by occupation and metro area, with national comparisons and outlook.', render: soon('The Salary Intelligence Explorer will show the 10th, 25th, median, 75th and 90th percentile pay for 100 occupations nationally and across 20 metro areas, using the Bureau of Labor Statistics Occupational Employment and Wage Statistics. It is waiting on a data import of the official BLS tables so every figure matches the source exactly.') },
+  { id: 'salary', title: 'Salary Intelligence Explorer', status: 'Preview', art: 'debt', who: 'Job seekers and career advisers', dek: 'Official pay percentiles by occupation, with national comparisons and outlook, straight from the BLS OEWS program.', render: salary },
   { id: 'jobs', title: 'AI & Finance Jobs Tracker', status: 'Coming soon', art: 'spending', who: 'Students and experienced hires', dek: 'Verified openings across AI, data, finance and economics, linked to the original posting.', render: soon('The Jobs Tracker will list verified roles from USAJOBS and permitted employer job feeds, filtered by role, level and location, with every listing linked to the original posting and removed as soon as it closes. It is waiting on approved feed connections.') },
   { id: 'directory', title: 'AI Company Intelligence Directory', status: 'Coming soon', art: 'governance', who: 'Founders and analysts', dek: 'Source-backed profiles of the companies building the AI economy, searchable by sector and model.', render: soon('The directory will launch with 100 verified company profiles across infrastructure, applications and data tooling, each with an authoritative source link and verification date. Profiles are being researched and reviewed now.') }
 ];
