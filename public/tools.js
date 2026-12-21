@@ -336,6 +336,59 @@ const salary = el => {
   drawGrid();
 };
 
+/* ---------- 7. AI Company Intelligence Directory ---------- */
+const directory = el => {
+  const data = (window.COMPANIES && window.COMPANIES.companies) || [];
+  const release = (window.COMPANIES && window.COMPANIES.release) || '';
+  if (!data.length) { el.innerHTML = '<p class="warn">Company data failed to load.</p>'; return; }
+  el.innerHTML = `
+    <p class="fine">Verified profiles of public companies building the AI economy, with the latest 10-K (annual report), 10-Q (quarterly) and 8-K (material-event) filings pulled directly from SEC EDGAR. Every date and link resolves to the official filing on sec.gov. Private AI companies are not included.</p>
+    <div class="tform" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:12px;align-items:end;padding:16px;margin-bottom:18px">
+      <label class="fld" for="d-q" style="margin:0"><span>Search companies</span><span class="inp"><input id="d-q" type="search" placeholder="e.g. nvidia, palantir, cloud"></span></label>
+      <label class="fld" for="d-s" style="margin:0"><span>Sector</span><select id="d-s"></select></label>
+    </div>
+    <p class="fine" id="d-count" style="margin:0 0 12px"></p>
+    <div id="d-grid"></div>
+    <details class="meth"><summary>About this directory</summary><p>Source: US Securities and Exchange Commission EDGAR database. Company metadata (name, CIK, SIC code, headquarters, exchange) and the latest filings for each company are pulled live from the SEC submissions API; filing links point to the primary document on sec.gov. The AINomics roster currently tracks ${data.length} public companies across chips, cloud infrastructure, AI applications, networking, consumer AI and mobility. The AI-angle description for each company is written by AINomics to summarize the company's AI exposure; it is not a quote from any filing.</p><p>This release was pulled on ${release}. Filing dates on a card are as of that pull; follow a filing link to see the current record on EDGAR. Expansion of the roster and automatic weekly refresh are on the roadmap.</p></details>
+  `;
+  const sectors = ['All', ...[...new Set(data.map(c => c.sector))].sort()];
+  const sSel = el.querySelector('#d-s');
+  sSel.innerHTML = sectors.map(s => `<option>${s}</option>`).join('');
+  const q = el.querySelector('#d-q'), grid = el.querySelector('#d-grid'), count = el.querySelector('#d-count');
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const filing = f => f ? `<a href="${f.url}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">${esc(f.form)} &middot; ${esc(f.date)} &rarr;</a>` : '<span style="color:var(--mute)">None recent</span>';
+  const draw = () => {
+    const needle = q.value.trim().toLowerCase();
+    const sector = sSel.value;
+    const rows = data.filter(c => (sector === 'All' || c.sector === sector) && (!needle || c.name.toLowerCase().includes(needle) || c.ticker.toLowerCase().includes(needle) || c.sector.toLowerCase().includes(needle) || (c.angle || '').toLowerCase().includes(needle)));
+    count.textContent = `${rows.length} compan${rows.length === 1 ? 'y' : 'ies'}${sector === 'All' ? '' : ' in ' + sector}${needle ? ' matching "' + needle + '"' : ''}.`;
+    if (!rows.length) { grid.innerHTML = '<p class="warn">No companies match that search. Try a broader term.</p>'; return; }
+    rows.sort((a, b) => a.name.localeCompare(b.name));
+    grid.innerHTML = `<div class="dir-grid">${rows.map(c => `
+      <article class="dir-card">
+        <header>
+          <div class="dir-tk">
+            <b>${esc(c.ticker)}</b>
+            <small>${esc(c.exchange || '')}</small>
+          </div>
+          <span class="dir-sector">${esc(c.sector)}</span>
+        </header>
+        <h4>${esc(c.name)}</h4>
+        <p class="dir-hq">${esc(c.hq || '')} &middot; CIK ${esc(c.cik.replace(/^0+/, ''))} &middot; SIC ${esc(c.sic)}</p>
+        <p class="dir-angle">${esc(c.angle)}</p>
+        <dl class="dir-filings">
+          <div><dt>Annual</dt><dd>${filing(c.annual)}</dd></div>
+          <div><dt>Quarterly</dt><dd>${filing(c.quarterly)}</dd></div>
+          <div><dt>Material event</dt><dd>${filing(c.material)}</dd></div>
+        </dl>
+        <a class="dir-more" href="${esc(c.filingPage)}" target="_blank" rel="noopener">All filings on EDGAR &rarr;</a>
+      </article>`).join('')}</div>`;
+  };
+  q.addEventListener('input', draw);
+  sSel.addEventListener('change', draw);
+  draw();
+};
+
 const list = [
   { id: 'career', title: 'AI Career Exposure Calculator', status: 'Live', art: 'jobs', who: 'Professionals and students', dek: 'See how much of your work AI tools can affect, which tasks are most exposed and where your human advantage lies.', render: career },
   { id: 'roi', title: 'AI Productivity & ROI Calculator', status: 'Live', art: 'productivity', who: 'Executives and business owners', dek: 'Model the time, value and payback of an AI rollout with assumptions you can challenge line by line.', render: roi },
@@ -343,7 +396,7 @@ const list = [
   { id: 'filings', title: 'AI Filings Watch', status: 'Preview', art: 'chips', who: 'Investors and financial writers', dek: 'What AI companies actually report in their SEC filings, separated from the market narrative.', render: filings },
   { id: 'salary', title: 'Salary Intelligence Explorer', status: 'Preview', art: 'debt', who: 'Job seekers and career advisers', dek: 'Official pay percentiles by occupation, with national comparisons and outlook, straight from the BLS OEWS program.', render: salary },
   { id: 'jobs', title: 'AI & Finance Jobs Tracker', status: 'Coming soon', art: 'spending', who: 'Students and experienced hires', dek: 'Verified openings across AI, data, finance and economics, linked to the original posting.', render: soon('The Jobs Tracker will list verified roles from USAJOBS and permitted employer job feeds, filtered by role, level and location, with every listing linked to the original posting and removed as soon as it closes. It is waiting on approved feed connections.') },
-  { id: 'directory', title: 'AI Company Intelligence Directory', status: 'Coming soon', art: 'governance', who: 'Founders and analysts', dek: 'Source-backed profiles of the companies building the AI economy, searchable by sector and model.', render: soon('The directory will launch with 100 verified company profiles across infrastructure, applications and data tooling, each with an authoritative source link and verification date. Profiles are being researched and reviewed now.') }
+  { id: 'directory', title: 'AI Company Intelligence Directory', status: 'Live', art: 'governance', who: 'Founders and analysts', dek: 'Source-backed profiles of the public companies building the AI economy, with the latest 10-K, 10-Q and 8-K filings pulled live from SEC EDGAR.', render: directory }
 ];
 return { list };
 })();
