@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can language models read the Fed? — AINomics</title>
+<meta name="description" content="Measuring policy tone in central-bank statements and what it signals for rates.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ainomics.vercel.app/articles/can-language-models-read-the-fed">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AINomics">
+<meta property="og:title" content="Can language models read the Fed?">
+<meta property="og:description" content="Measuring policy tone in central-bank statements and what it signals for rates.">
+<meta property="og:url" content="https://ainomics.vercel.app/articles/can-language-models-read-the-fed">
+<meta property="og:image" content="https://ainomics.vercel.app/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:publisher" content="https://ainomics.vercel.app">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can language models read the Fed?">
+<meta name="twitter:description" content="Measuring policy tone in central-bank statements and what it signals for rates.">
+<meta name="twitter:image" content="https://ainomics.vercel.app/og-default.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Red+Hat+Text:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Can language models read the Fed?","description":"Measuring policy tone in central-bank statements and what it signals for rates.","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","name":"AINomics","url":"https://ainomics.vercel.app"},"publisher":{"@type":"Organization","name":"AINomics","logo":{"@type":"ImageObject","url":"https://ainomics.vercel.app/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ainomics.vercel.app/articles/can-language-models-read-the-fed"},"image":"https://ainomics.vercel.app/og-default.png","inLanguage":"en-US"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AINomics","item":"https://ainomics.vercel.app/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://ainomics.vercel.app/#research"},{"@type":"ListItem","position":3,"name":"Can language models read the Fed?"}]}</script>
+
+<style>
+:root{color-scheme:dark;--paper:#0A0A0A;--paper-2:#121214;--paper-3:#17171A;--ink:#F2F2F2;--ink-2:#D0D0D0;--mute:#8A8A8A;--rule:#1F1F22;--rule-2:#2A2A2E;--accent:#00FF88;--accent-ink:#0A0A0A;--sell:#FF3B3B;--flag:#FFDD00;--serif:"Source Serif 4",Georgia,serif;--display:"Playfair Display",Georgia,serif;--sans:"Red Hat Text",-apple-system,BlinkMacSystemFont,sans-serif;--mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.strap{background:var(--accent);color:var(--accent-ink);padding:12px 0;font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.15em}
+.strap .wrap{display:flex;justify-content:space-between;align-items:center;max-width:1180px}
+.strap a{color:var(--accent-ink);font-weight:700}
+.strap em{font-style:normal;margin-left:10px;opacity:.75;font-weight:500}
+.mast{border-bottom:1px solid var(--rule);padding:22px 0}
+.mast .wrap{max-width:1180px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.wordmark{color:var(--ink);font:italic 900 32px/1 var(--display)}
+.wordmark .box{display:inline-block;padding:2px 10px;background:var(--accent);color:var(--accent-ink)}
+.nav{color:var(--mute);font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;display:flex;gap:18px;flex-wrap:wrap}
+.nav a{color:var(--mute)}
+.nav a:hover{color:var(--accent)}
+article{padding:48px 0 24px}
+.crumbs{font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--mute);margin-bottom:28px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{color:var(--mute)}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span{opacity:.5}
+.eyebrow{color:var(--accent);font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.18em;margin:0 0 18px}
+h1.title{font:italic 800 clamp(34px,5vw,56px)/1.08 var(--display);color:var(--ink);margin:0 0 20px;letter-spacing:-.01em}
+.dek{font:italic 400 clamp(20px,2.2vw,24px)/1.4 var(--serif);color:var(--ink-2);margin:0 0 28px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:36px}
+.body{font-size:18px;line-height:1.72;color:var(--ink)}
+.body p{margin:0 0 1.2em}
+.body h3{font:italic 800 26px/1.2 var(--display);color:var(--ink);margin:1.8em 0 .6em;letter-spacing:-.005em}
+.body b,.body strong{color:var(--accent);font-weight:700}
+.body ul{padding-left:1.1em;margin:0 0 1.2em}
+.body li{margin:0 0 .5em}
+.body blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:1.4em 0;color:var(--ink-2);font-style:italic}
+.sources{background:var(--paper-2);border:1px solid var(--rule-2);padding:22px 24px;margin:32px 0}
+.sources h4{font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin:0 0 14px}
+.sources ol{margin:0;padding-left:1.2em;font:15px/1.5 var(--serif);color:var(--ink-2)}
+.sources li{margin:0 0 .5em}
+.sources a{color:var(--accent);word-break:break-word}
+.back{display:inline-block;margin:36px 0 0;padding:12px 18px;border:1px solid var(--accent);color:var(--accent);font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em}
+.back:hover{background:var(--accent);color:var(--accent-ink);text-decoration:none}
+.related{border-top:1px solid var(--rule);padding:48px 0 24px;margin-top:48px}
+.related h3{font:italic 700 22px/1.2 var(--display);color:var(--ink);margin:0 0 20px}
+footer{border-top:1px solid var(--rule);margin-top:48px;padding:36px 0;color:var(--mute);font:14px/1.55 var(--serif)}
+footer .wrap{max-width:1180px}
+footer .fine{opacity:.75;margin-top:14px}
+@media(max-width:600px){.nav{display:none}.wrap{padding:0 16px}article{padding:32px 0}}
+</style>
+</head>
+<body>
+
+<div class="strap"><div class="wrap">
+<a href="/">AINomics &middot; Weekly edition<em>The Science of Financial and Economic Intelligence</em></a>
+<a href="/#join">Subscribe</a>
+</div></div>
+
+<header class="mast"><div class="wrap">
+<a class="wordmark" href="/" aria-label="AINomics home"><span class="box"><b>AI</b>Nomics</span></a>
+<nav class="nav" aria-label="Main">
+<a href="/#news">News</a>
+<a href="/#tools">Tools</a>
+<a href="/#discipline">Discipline</a>
+<a href="/#research">Research</a>
+<a href="/#about">About</a>
+</nav>
+</div></header>
+
+<main>
+<article><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+<a href="/">AINomics</a> <span>&rsaquo;</span> <a href="/#research">Research</a> <span>&rsaquo;</span> <span aria-current="page">Can language models read the Fed?</span>
+</nav>
+<p class="eyebrow">Working paper</p>
+<h1 class="title">Can language models read the Fed?</h1>
+<p class="dek">Measuring policy tone in central-bank statements and what it signals for rates.</p>
+<div class="meta">
+<span>Published <time datetime="2026-12-09">December 9, 2026</time></span>
+<span>8 min read</span>
+<span>Working paper</span>
+</div><section class="body" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:0 0 32px"><div style="padding:18px;border:1px solid #2A2A2E;background:#121214"><b style="display:block;font:italic 800 28px/1.1 var(--display);color:#00FF88;margin:0 0 6px">20 / 25</b><span style="font:italic 14.5px/1.4 var(--serif);color:#D0D0D0">basis-point jumps in 2- and 5-year Treasury yields after the Fed changed one phrase in 2004</span></div><div style="padding:18px;border:1px solid #2A2A2E;background:#121214"><b style="display:block;font:italic 800 28px/1.1 var(--display);color:#00FF88;margin:0 0 6px">0.87</b><span style="font:italic 14.5px/1.4 var(--serif);color:#D0D0D0">peak correlation of press conference tone with the fed funds rate nine meetings later</span></div><div style="padding:18px;border:1px solid #2A2A2E;background:#121214"><b style="display:block;font:italic 800 28px/1.1 var(--display);color:#00FF88;margin:0 0 6px">76%</b><span style="font:italic 14.5px/1.4 var(--serif);color:#D0D0D0">of market reactions to Fed speeches measure under 3 basis points</span></div></section><div class="body">
+<p>On January 28, 2004, the Federal Reserve did nothing. Rates stayed exactly where everyone expected. And yet the Treasury market had one of its most violent half hours on record, with two-year yields jumping about 20 basis points and five-year yields about 25.</p>
+<p>The cause was not a decision. It was an edit. The Fed deleted its promise that easy policy could last "for a considerable period" and said instead that it could be "patient." Traders read the deletion as a sign that rate hikes were getting closer. Economists Refet Gürkaynak, Brian Sack and Eric Swanson later used the episode to show that the Fed's words can move markets as much as its actions.</p>
+<p>Think about that. Somewhere in Washington, a committee changed a sentence, and billions of dollars of bonds repriced before lunch. No novelist in history has had an editor with that kind of power.</p>
+<p>So here is the trillion-dollar question. If a few words can move the entire yield curve, can a machine read those words better than a room full of bond traders squinting at a press release?</p>
+
+<h3>Words are a policy tool</h3>
+<p>The economic concept at work is <b>forward guidance</b>, and behind it sits the <b>expectations channel</b> of monetary policy. The Fed directly controls one short-term interest rate. But mortgages, corporate borrowing costs and stock valuations depend mostly on where markets expect rates to be years from now. Change those expectations and you change financial conditions without touching the policy rate at all.</p>
+<p>That turns every sentence the Fed publishes into a potential policy action. It also makes the FOMC the most closely read author on Earth. Bond desks compare each statement line by line with the last one, like a couple rereading a breakup text to find out what "I think we need some space" really means.</p>
+
+<h3>Why counting words failed</h3>
+<p>Researchers have tried to quantify Fedspeak for decades. Early approaches counted words from preset lists of "optimistic" and "pessimistic" terms and scored the document accordingly. It was transparent and simple. It was also frequently wrong.</p>
+<p>The trouble is that central bank language does not split neatly into good news and bad news. "Increase" is hawkish next to rates and dovish next to unemployment. "Strong growth" sounds cheerful to a homeowner and alarming to a bond trader who hears "higher rates for longer." Traditional sentiment tools were built to tell whether a restaurant review was happy or furious. The Fed is never happy or furious. It is hawkish, dovish or deliberately neutral, and it often attempts all three in one paragraph.</p>
+
+<h3>What the language models found</h3>
+<p>In 2023, a Georgia Tech team of Agam Shah, Suvan Paturi and Sudheer Chava published "Trillion Dollar Words." They assembled a large annotated collection of FOMC speeches, meeting minutes and press conference transcripts, labeled sentences as hawkish or dovish, and benchmarked a range of pre-trained language models on the task. The strongest, RoBERTa-large, became the engine for a policy stance measure on each FOMC release day, which the team then tested against Treasury yields, stock returns and macroeconomic indicators.</p>
+<p>The more striking evidence came from inside the Fed. In April 2026, Federal Reserve economists Ryan Byun, Bennett Fees, Margaret Jacobson and Todd Walker released "The Fed's Fine-Tune: Coarse Statements and Predictive Pressers." Scoring sentiment paragraph by paragraph with a large language model, they found:</p>
+<ul>
+<li>More than three-quarters of paragraph scores from FOMC statements were all the way hawkish, dovish or neutral. Only about one-quarter of press conference scores were that black and white.</li>
+<li>Statement tone tracked the current fed funds rate more closely, with a correlation of 0.53 versus 0.37 for press conferences.</li>
+<li>Press conference tone did a better job of predicting where rates were headed, peaking at a correlation of about 0.87 with the rate nine meetings ahead, compared with 0.79 seven meetings ahead for statements.</li>
+<li>Only press conference sentiment showed a statistically significant link to market reactions, and press conferences helped explain reversals, when markets moved one way on the statement and the opposite way once the Chair began talking.</li>
+<li>Speeches were the noisiest signal of all, with about 76 percent of market reactions under 3 basis points.</li>
+</ul>
+<p>A third study pushes the idea further. In July 2026, Andrea Guerrieri D'Amati and Gavin Hassall at the University of Warwick used language models to classify the tense of FOMC minutes from 1997 to 2023. They found that hawkish forward-looking language about inflation lifted 2-, 5- and 10-year Treasury yields, with the biggest effect at two years, even though minutes contain no policy decision at all. Their conclusion: it matters not only what the Fed talks about, but whether it talks about it in the past, present or future.</p>
+
+<h3>The statement is the press release. The press conference is the deposition.</h3>
+<p>Put the findings together and a clear picture emerges. The FOMC statement is a committee document. Every word is negotiated, so the final product comes out coarse, cautious and mostly describes what the Fed has already decided.</p>
+<p>The press conference is something else entirely. It is one person taking unscripted questions for close to an hour. Nuance escapes. Qualifiers pile up. The Chair hedges in one answer and leans in the next. That texture is exactly what a language model can measure and exactly what a person skimming headlines on a phone will miss.</p>
+<p>So yes, language models can read the Fed. They read it more accurately than word lists, more consistently than humans and in seconds. More importantly, they tell us where to look. The forward-looking signal lives less in the 2:00 p.m. statement everyone races to parse and more in the press conference that starts half an hour later, when most of the internet has already tweeted its hot take.</p>
+
+<h3>The twist: the Fed knows it is being read</h3>
+<p>Here is where economics earns its place in the story. Once markets trade on a measurable signal, whoever produces the signal has every reason to manage it. That is <b>Goodhart's law</b> in a central banking setting: when a measure becomes a target, it stops being a good measure.</p>
+<p>If every trading desk runs FOMC text through a model, Fed communicators will eventually learn which phrasings set off the algorithms and may smooth their language to avoid it. The signal will not vanish. It will move: into tone of voice, into which questions the Chair answers at length and which ones get a polite "I'm not going to speculate." The model that reads the Fed will have to keep learning, because the Fed will keep learning too.</p>
+
+<h3>So what?</h3>
+<p>For investors, treat central bank communication as data, not drama. Score it, track it over time and compare it with what the Fed does next. For risk managers, give the press conference as much attention as the statement, because that is where the reversals come from. For policymakers, assume that every unscripted answer will be measured and priced within minutes.</p>
+<p>Our view: language models will not replace Fed watchers, but Fed watchers who use them will replace those who do not. The next frontier is reading the Fed live, sentence by sentence, while the Chair is still speaking. When that becomes standard, the most important number at an FOMC meeting may not be the rate decision. It may be the tone score at minute twenty-three.</p>
+</div>
+<a class="back" href="/">&larr; Back to AINomics</a>
+</div></article>
+</main>
+
+<footer><div class="wrap">
+<div><b>AINomics</b> &middot; The Science of Financial and Economic Intelligence.</div>
+<div class="fine">&copy; 2026 AINomics. Content is for educational and research purposes only and is not investment, legal or tax advice.</div>
+</div></footer>
+
+</body>
+</html>

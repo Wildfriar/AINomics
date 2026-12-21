@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tool-results/
+
+Sitemap: https://ainomics.vercel.app/sitemap.xml
