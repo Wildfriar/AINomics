@@ -19,16 +19,16 @@
       <stop offset="100%" stop-color="#03110B"/>
     </radialGradient>
     <radialGradient id="g-fi" cx="500" cy="500" r="360" fx="500" fy="500" gradientUnits="userSpaceOnUse">
-      <stop offset="0%"   stop-color="#FFF5B8"/>
-      <stop offset="30%"  stop-color="#FFC107"/>
-      <stop offset="60%"  stop-color="#633800"/>
-      <stop offset="100%" stop-color="#130B02"/>
+      <stop offset="0%"   stop-color="#FFF8B8"/>
+      <stop offset="30%"  stop-color="#FFDD00"/>
+      <stop offset="60%"  stop-color="#5E4F00"/>
+      <stop offset="100%" stop-color="#120F00"/>
     </radialGradient>
     <radialGradient id="g-ec" cx="500" cy="500" r="360" fx="500" fy="500" gradientUnits="userSpaceOnUse">
-      <stop offset="0%"   stop-color="#FFB8E8"/>
-      <stop offset="30%"  stop-color="#FF2B6B"/>
-      <stop offset="60%"  stop-color="#5A0024"/>
-      <stop offset="100%" stop-color="#14030A"/>
+      <stop offset="0%"   stop-color="#FFC4C4"/>
+      <stop offset="30%"  stop-color="#FF3B3B"/>
+      <stop offset="60%"  stop-color="#6A0D0D"/>
+      <stop offset="100%" stop-color="#150303"/>
     </radialGradient>
 
     <!-- Central bloom: a single hot nucleus right under the pill -->
@@ -61,7 +61,7 @@
     <circle cx="370" cy="370" r="290" stroke="#66F0FF"/>
     <circle cx="630" cy="370" r="290" stroke="#66FFB8"/>
     <circle cx="370" cy="630" r="290" stroke="#FFEE66"/>
-    <circle cx="630" cy="630" r="290" stroke="#FF88E8"/>
+    <circle cx="630" cy="630" r="290" stroke="#FF9C9C"/>
   </g>
 
   <!-- Central bloom sits on top, screens into the existing light -->
