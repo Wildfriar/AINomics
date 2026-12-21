@@ -274,3 +274,80 @@ add_action( 'rest_api_init', function() {
         },
     ) );
 } );
+
+/* ---------------------------------------------------------------------
+ * 7. Settings page: configure the Vercel deploy-hook URL
+ *    Admins paste the Vercel deploy-hook URL here; every publish of a
+ *    news story, article or tool POSTs to it to trigger a fresh build.
+ * ------------------------------------------------------------------ */
+add_action( 'admin_menu', function() {
+    add_options_page(
+        'AINomics',
+        'AINomics',
+        'manage_options',
+        'ainomics-settings',
+        'ainomics_render_settings_page'
+    );
+} );
+
+add_action( 'admin_init', function() {
+    register_setting( 'ainomics_settings', 'ainomics_deploy_hook_url', array(
+        'type'              => 'string',
+        'sanitize_callback' => 'esc_url_raw',
+        'default'           => '',
+    ) );
+} );
+
+function ainomics_render_settings_page() {
+    if ( ! current_user_can( 'manage_options' ) ) return;
+    ?>
+    <div class="wrap">
+        <h1>AINomics Settings</h1>
+        <p>Paste your Vercel deploy-hook URL below. Every time a News story, Research article or Tool is published, updated or deleted, WordPress will ping this URL to trigger a fresh build of the front end.</p>
+        <p>The URL lives in your Vercel project under <strong>Settings &rarr; Git &rarr; Deploy Hooks</strong>.</p>
+        <form method="post" action="options.php">
+            <?php settings_fields( 'ainomics_settings' ); ?>
+            <table class="form-table">
+                <tr>
+                    <th scope="row"><label for="ainomics_deploy_hook_url">Vercel deploy-hook URL</label></th>
+                    <td>
+                        <input type="url" id="ainomics_deploy_hook_url" name="ainomics_deploy_hook_url"
+                            value="<?php echo esc_attr( get_option( 'ainomics_deploy_hook_url', '' ) ); ?>"
+                            class="regular-text" placeholder="https://api.vercel.com/v1/integrations/deploy/...">
+                        <p class="description">Leave blank to disable automatic rebuilds.</p>
+                    </td>
+                </tr>
+            </table>
+            <?php submit_button(); ?>
+        </form>
+    </div>
+    <?php
+}
+
+/* Trigger the deploy hook on save/publish/delete of any AINomics CPT. */
+function ainomics_trigger_deploy_hook( $context = '' ) {
+    $hook = get_option( 'ainomics_deploy_hook_url', '' );
+    if ( ! $hook ) return;
+    $args = array(
+        'blocking' => false,
+        'timeout'  => 5,
+        'body'     => wp_json_encode( array( 'triggered_by' => 'ainomics-cms', 'context' => $context, 'time' => gmdate( 'c' ) ) ),
+        'headers'  => array( 'Content-Type' => 'application/json' ),
+    );
+    wp_remote_post( $hook, $args );
+}
+
+/* Fire on publish/update */
+foreach ( array( 'news_story', 'research_article', 'ai_tool' ) as $ainomics_cpt ) {
+    add_action( "save_post_{$ainomics_cpt}", function( $post_id, $post, $update ) use ( $ainomics_cpt ) {
+        if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) return;
+        if ( $post->post_status !== 'publish' ) return;
+        ainomics_trigger_deploy_hook( "save:{$ainomics_cpt}:{$post_id}" );
+    }, 10, 3 );
+}
+
+/* Fire on delete */
+add_action( 'before_delete_post', function( $post_id, $post ) {
+    if ( ! in_array( $post->post_type, array( 'news_story', 'research_article', 'ai_tool' ), true ) ) return;
+    ainomics_trigger_deploy_hook( "delete:{$post->post_type}:{$post_id}" );
+}, 10, 2 );

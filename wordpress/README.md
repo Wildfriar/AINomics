@@ -70,11 +70,31 @@ GET /wp-json/ainomics/v1/site
 
 All meta fields are exposed under the `meta` object on each post response (that's why we declared `show_in_rest` on every `register_post_meta` call).
 
-## What's next
+## Front-end wiring (Vercel)
 
-Once the plugin is live on your WordPress host and the REST endpoints return the imported content, the front end gets rewired. Two options there:
+The front end stays the current static site and reads from WordPress at **build time**. `scripts/fetch-wp.js` pulls news, articles and tools from the REST API and writes `public/news.js`, `public/articles.js` and `public/tools-meta.js` in the exact shape the existing renderer expects. The rest of the build (news validation, per-page prerender, sitemap) runs on the freshly fetched data.
 
-1. **Keep the current static site**, swap `news.js`, `articles.js` and `tools.js` for a build-step script that calls the REST API, writes the same shape of JS files, and triggers a Vercel rebuild on publish via a webhook.
-2. **New Next.js front end** on Vercel that fetches directly from WordPress at request/build time. More work up front, more flexibility later.
+### One-time Vercel setup
 
-Either way the plugin side is identical; the choice is about the front-end tradeoff.
+1. In Vercel → **Settings → Environment Variables**, add:
+   - `AINOMICS_WP_URL` = `https://your-wp-host` (no trailing slash)
+   - `AINOMICS_WP_REQUIRED` = `1` (so a broken WP fails the build cleanly; leave unset if you want builds to fall back to whatever `news.js` is in the repo)
+2. In Vercel → **Settings → Git → Deploy Hooks**, create a hook (name: "WordPress publish"), copy the URL.
+3. In WordPress → **Settings → AINomics**, paste that deploy-hook URL and save.
+
+From that point on, every publish/update/delete of a News story, Research article or Tool in WordPress POSTs to the Vercel deploy hook and rebuilds the front end against the latest WP content.
+
+### How the build flow runs
+
+```
+npm run build
+└─ node scripts/fetch-wp.js         ← pulls from WordPress, overwrites public/*.js
+   └─ node scripts/validate-news.js ← lints the fetched news
+      └─ node scripts/prerender.js  ← regenerates /news/*, /articles/*, /tools/*, sitemap.xml
+```
+
+### Fallback behavior
+
+- Unset `AINOMICS_WP_URL` → build skips the fetch and ships whatever `news.js` / `articles.js` are already in the repo. Lets you keep pushing to the branch without WordPress running.
+- Set `AINOMICS_SKIP_WP=1` → same effect, even if the URL is set. Useful for one-off builds.
+- WP unreachable at build time → build continues with the repo copy unless `AINOMICS_WP_REQUIRED=1`, then it fails.

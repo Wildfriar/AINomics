@@ -10,9 +10,9 @@ Always write the name as **AINomics** (capital A, I, N). Never "AiNomics" or "Ai
 
 The site presents the discipline, publishes a weekly news column ("AINomics in the News"), long-form research articles, and free calculators and tools. The founder shown on the site is Michael Taglia (About section).
 
-## Current architecture (v1: static site)
+## Current architecture (v1.5: static site with optional headless WordPress source)
 
-No framework, no build step, no backend. Plain HTML, CSS and vanilla JS served from `public/`.
+No framework, no runtime backend, no client-side data fetches. Plain HTML, CSS and vanilla JS served from `public/`. When environment variable `AINOMICS_WP_URL` is set at build time, `scripts/fetch-wp.js` pulls news, articles and tools from the AINomics WordPress plugin's REST API and writes the usual `news.js` / `articles.js` / `tools-meta.js` files; the rest of the build is unchanged. Without that env var, the repo's own files ship. See `wordpress/README.md` for the WordPress side and front-end wiring.
 
 ```
 public/

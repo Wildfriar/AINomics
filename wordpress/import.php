@@ -90,6 +90,7 @@ function trunc( $s, $n ) {
 
 $news_count = 0;
 foreach ( $news as $week ) {
+    $pos = 0;
     foreach ( ( $week['stories'] ?? array() ) as $story ) {
         $slug = $story['slug'];
         $args = array(
@@ -97,6 +98,7 @@ foreach ( $news as $week ) {
             'post_content' => $story['body'],
             'post_excerpt' => $story['dek'] ?? '',
             'post_date'    => $week['week'] . ' 09:00:00',
+            'menu_order'   => $pos++, // preserve lead-story order within the week
         );
         $meta = array(
             'news_dek'        => $story['dek'] ?? '',

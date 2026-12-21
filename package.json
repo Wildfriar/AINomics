@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "npx serve public -l 3000",
     "check": "node scripts/validate-news.js",
-    "build": "node scripts/validate-news.js && node scripts/prerender.js"
+    "fetch-wp": "node scripts/fetch-wp.js",
+    "build": "node scripts/fetch-wp.js && node scripts/validate-news.js && node scripts/prerender.js"
   }
 }
