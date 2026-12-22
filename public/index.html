@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AINomics — The Science of Financial and Economic Intelligence</title>
+<meta name="description" content="AINomics is a new discipline where artificial intelligence, data science, finance and economics meet. Weekly news on AI and markets, long-form research, and free calculators built on public data.">
+<meta name="author" content="AINomics">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ainomics.vercel.app/">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AINomics">
+<meta property="og:title" content="AINomics — The Science of Financial and Economic Intelligence">
+<meta property="og:description" content="Where artificial intelligence, data science, finance and economics meet, to understand markets, predict outcomes and decide well.">
+<meta property="og:url" content="https://ainomics.vercel.app/">
+<meta property="og:image" content="https://ainomics.vercel.app/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AINomics — The Science of Financial and Economic Intelligence">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AINomics — The Science of Financial and Economic Intelligence">
+<meta name="twitter:description" content="Where AI, data science, finance and economics meet. Weekly news, long-form research, free calculators built on public data.">
+<meta name="twitter:image" content="https://ainomics.vercel.app/og-default.png">
+<meta name="twitter:image:alt" content="AINomics — The Science of Financial and Economic Intelligence">
+
+<meta name="claude:search" content="A website for AINomics, an emerging discipline at the intersection of artificial intelligence, data science, finance and economics. Visitors read what the field is, its four pillars, how the method works, applications, four full research articles, a weekly AINomics in the News section, a Calculators and Tools section with an AI career exposure calculator, AI ROI calculator, AI economy monitor and filings watch, a glossary, an About section with the founder's biography and a newsletter sign-up. Terminal-dark design with neon-green accents, real editorial photography and a live market signal heatmap.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Red+Hat+Text:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- JSON-LD: Organization + WebSite -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ainomics.vercel.app/#org",
+      "name": "AINomics",
+      "url": "https://ainomics.vercel.app/",
+      "logo": "https://ainomics.vercel.app/favicon.svg",
+      "description": "AINomics is an emerging discipline at the intersection of artificial intelligence, data science, finance and economics.",
+      "founder": { "@type": "Person", "name": "Michael Taglia" },
+      "foundingDate": "2026"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ainomics.vercel.app/#site",
+      "url": "https://ainomics.vercel.app/",
+      "name": "AINomics",
+      "description": "The Science of Financial and Economic Intelligence.",
+      "publisher": { "@id": "https://ainomics.vercel.app/#org" },
+      "inLanguage": "en-US"
+    }
+  ]
+}
+</script>
+
+<style>
+/* ======= AINomics · Terminal Black + Neon Green ======= */
+:root{
+  color-scheme:dark;
+  --paper:#0A0A0A;        /* main background */
+  --paper-2:#121214;      /* elevated cards */
+  --paper-3:#17171A;      /* nav, tint */
+  --ink:#F2F2F2;          /* body / primary text */
+  --ink-2:#D0D0D0;        /* sub-headlines */
+  --mute:#8A8A8A;         /* captions / meta */
+  --rule:#1F1F22;         /* hairlines */
+  --rule-2:#2A2A2E;       /* slightly brighter line */
+  --tint:#17171A;
+  --accent:#00FF88;       /* NEON GREEN */
+  --accent-dark:#00CC70;  /* hover / darker */
+  --accent-ink:#0A0A0A;   /* text on accent */
+  --sell:#FF3B3B;         /* negative / warning */
+  --flag:#FFDD00;         /* highlight / flag */
+  --link:#00FF88;
+  --sans:"Red Hat Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:128px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.nitem,.post,.tcard,.wordmark,.btn,.cta,.weeks button,nav.main a,footer a,.more-list a,.top-strap a,#rclose,form button,.tbtn,.app a,.pill a{text-decoration:none}
+.nitem:hover,.post:hover,.tcard:hover,.wordmark:hover,nav.main a:hover,.more-list a:hover,.top-strap a:hover{text-decoration:none}
+p{margin:0 0 1em;max-width:70ch}
+h1,h2,h3,h4{margin:0 0 .4em;line-height:1.1;font-weight:700;letter-spacing:-.005em;font-family:var(--serif);color:var(--ink)}
+h2{font:700 clamp(28px,3.6vw,40px)/1.1 var(--display);letter-spacing:-.01em}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+::selection{background:var(--accent);color:var(--accent-ink)}
+
+/* Common editorial atoms */
+.k,.sec,.nbadge{font:700 11px/1.1 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+.lede{font:italic 400 clamp(18px,2vw,21px)/1.4 var(--serif);color:var(--ink-2);max-width:62ch}
+.rule{border:0;border-top:1px solid var(--rule);margin:0}
+
+/* ======= MASTHEAD ======= */
+.top-strap{background:var(--accent);color:var(--accent-ink);font:700 12px/1 var(--mono);letter-spacing:.08em}
+.top-strap .wrap{display:flex;align-items:center;gap:20px;height:28px}
+.top-strap .issue{text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+.top-strap .issue em{font-style:normal;opacity:.7;font-weight:500;margin-left:10px}
+.top-strap .spacer{flex:1}
+.top-strap a{color:var(--accent-ink);text-decoration:none;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.top-strap a:hover{text-decoration:underline;text-decoration-color:var(--accent-ink)}
+
+.masthead{background:var(--paper);border-bottom:1px solid var(--rule)}
+.masthead .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:86px;gap:16px}
+.masthead .sideL{font:500 12.5px/1.4 var(--sans);color:var(--mute);justify-self:start}
+.masthead .sideL b{display:block;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:11px;margin-bottom:2px;font-family:var(--mono)}
+.masthead .sideR{justify-self:end}
+.wordmark{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.wordmark .box{background:var(--accent);color:var(--accent-ink);padding:9px 22px 10px;font:italic 800 34px/1 var(--display);letter-spacing:-.005em;box-shadow:0 0 0 1px var(--accent),0 0 28px -4px rgba(0,255,136,.4)}
+.wordmark .box b{font-style:italic;font-weight:900}
+.masthead .cta{display:inline-flex;align-items:center;height:36px;padding:0 16px;background:var(--accent);color:var(--accent-ink);font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid var(--accent)}
+.masthead .cta:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+nav.main{background:rgba(10,10,10,.92);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+nav.main .wrap{display:flex;align-items:center;gap:0;min-height:44px;overflow-x:auto}
+nav.main a{flex:none;font:700 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ink-2);text-decoration:none;padding:14px 16px;border-right:1px solid var(--rule)}
+nav.main a:first-child{padding-left:0}
+nav.main a:hover{color:var(--accent);text-decoration:none}
+nav.main a.hot{color:var(--accent);box-shadow:inset 0 -2px 0 0 var(--accent)}
+@media(max-width:820px){
+  .masthead .wrap{grid-template-columns:1fr auto;min-height:72px}
+  .masthead .sideL,.masthead .sideR:not(.menu){display:none}
+  .wordmark .box{font-size:28px;padding:7px 16px 8px}
+  nav.main a{padding:12px 11px;font-size:11.5px;letter-spacing:.1em}
+}
+
+/* ======= HERO / COVER STORY ======= */
+.hero{background:var(--paper);border-bottom:1px solid var(--rule);position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(1200px 400px at 85% 50%,rgba(0,255,136,.07),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding:52px 0 64px}
+.hero .cover-k{font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.2em;color:var(--accent);margin-bottom:14px}
+.hero .cover-k::before{content:"\25CF ";color:var(--accent);margin-right:6px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font:italic 800 clamp(44px,6.4vw,76px)/.98 var(--display);letter-spacing:-.015em;color:var(--ink);margin:0 0 .22em}
+.hero h1 em{font-style:italic;color:var(--accent);text-shadow:0 0 30px rgba(0,255,136,.3)}
+.hero .tag{font:italic 400 clamp(19px,2vw,22px)/1.3 var(--serif);color:var(--ink-2);margin-bottom:16px;max-width:36ch}
+.hero p{font:400 17.5px/1.55 var(--serif);color:var(--ink-2);max-width:48ch}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font:700 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;text-decoration:none;color:var(--ink);border:1px solid var(--rule-2);background:var(--paper)}
+.btn:hover{background:var(--paper-3);color:var(--accent);border-color:var(--accent);text-decoration:none}
+.btn.p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.p:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:var(--accent-ink)}
+
+/* Cover heatmap, vivid terminal palette */
+.heat-wrap{margin:0;border:1px solid var(--rule-2);padding:14px;background:var(--paper-2);box-shadow:0 0 0 1px rgba(0,255,136,.08),0 20px 60px -20px rgba(0,255,136,.15)}
+.heat{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:2px;aspect-ratio:14/8;width:100%}
+.heat i{background:#0f1d2a;transition:background 1s}
+.heat-wrap figcaption{display:flex;justify-content:space-between;gap:10px;font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--mute);margin-top:12px}
+.scale{height:6px;background:linear-gradient(90deg,#0b1f3d,#00a2a5,#00ff88,#ffdd00,#ff3b3b);margin:12px 0 0;box-shadow:0 0 20px rgba(0,255,136,.2)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 0 40px}.heat{aspect-ratio:14/5;gap:2px}}
+
+/* ======= SECTION HEADERS ======= */
+section{padding:clamp(40px,5.5vw,72px) 0;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0}
+.section-head{position:relative;margin-bottom:22px;padding-bottom:12px;border-bottom:3px double var(--rule-2)}
+.section-head .eyebrow{display:block;font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
+.section-head h2{margin:0 0 .3em;font:800 clamp(28px,4vw,46px)/1 var(--display);letter-spacing:-.01em}
+.section-head .lede{margin:0;max-width:62ch}
+@media(max-width:600px){
+  section{padding:32px 0}
+  .section-head{margin-bottom:16px}
+  .section-head .lede{font-size:16px;line-height:1.4}
+}
+
+/* ======= NEWS ======= */
+#news .section-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+#news .issue-line{font:500 13px/1.3 var(--sans);color:var(--mute);text-align:right}
+#news .issue-line b{color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:11px;font-family:var(--mono)}
+.weeks{display:flex;flex-wrap:nowrap;gap:0;margin:0 0 20px;padding:0 0 6px;border-bottom:1px solid var(--rule-2)}
+.weeks button{flex:none;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--mute);font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;padding:10px 14px;cursor:pointer;margin-bottom:-1px}
+.weeks button:first-child{padding-left:0}
+.weeks button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.weeks button:hover{color:var(--ink)}
+@media(max-width:820px){
+  #news .section-head{grid-template-columns:minmax(0,1fr);gap:8px}
+  #news .issue-line{text-align:left}
+  .weeks button{padding:9px 11px;font-size:11px;letter-spacing:.1em}
+}
+
+.nlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 20px}
+.nitem{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.nitem .thumb{aspect-ratio:3/2;overflow:hidden;background:var(--paper-2);margin:0 0 8px;border:1px solid var(--rule-2);position:relative}
+.nitem .thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,255,136,0);transition:box-shadow .2s;pointer-events:none}
+.nitem:hover .thumb::after{box-shadow:inset 0 0 0 1px var(--accent)}
+.nitem .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.nitem .thumb svg{width:100%;height:100%;display:block}
+.nitem .sec{color:var(--accent);margin-bottom:0}
+.nitem h3{font:700 17px/1.2 var(--display);letter-spacing:-.005em;margin:0;color:var(--ink);transition:color .15s}
+.nitem:hover h3{color:var(--accent)}
+.nitem .rt{font:500 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin-top:auto;padding-top:8px}
+@media(max-width:820px){
+  .nlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+  .nitem h3{font-size:15.5px;line-height:1.22}
+  .nitem .sec{font-size:10px;letter-spacing:.1em}
+  .nitem .rt{font-size:9.5px}
+}
+@media(max-width:380px){
+  .nlist{gap:14px 10px}
+  .nitem h3{font-size:14.5px}
+}
+
+/* ======= TOOLS ======= */
+.tlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:24px}
+.tcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.tcard .thumb{aspect-ratio:3/2;overflow:hidden;background:var(--paper-2);margin:0 0 10px;border:1px solid var(--rule-2);position:relative}
+.tcard .thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,255,136,0);transition:box-shadow .2s;pointer-events:none}
+.tcard:hover .thumb::after{box-shadow:inset 0 0 0 1px var(--accent)}
+.tcard .thumb img,.tcard .thumb svg{width:100%;height:100%;display:block;object-fit:cover}
+.tcard h3{font:700 20px/1.18 var(--display);margin:0;color:var(--ink);transition:color .15s}
+.tcard p{font:italic 400 15.5px/1.4 var(--serif);color:var(--ink-2);margin:0;max-width:40ch}
+.tcard:hover h3{color:var(--accent)}
+.st{align-self:flex-start;font:700 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;padding:5px 10px;border:1px solid var(--rule-2);color:var(--mute);background:var(--paper-2)}
+.st-live{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.st-preview{color:var(--accent-ink);background:var(--flag);border-color:var(--flag)}
+.tcard .who{font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin-top:auto;padding-top:10px}
+@media(max-width:900px){.tlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+@media(max-width:600px){.tlist{grid-template-columns:minmax(0,1fr)}.tcard p{display:none}}
+
+/* ======= DISCIPLINE ======= */
+.venn{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.venn img{width:100%;max-width:520px;height:auto;justify-self:center;border:1px solid var(--rule-2);background:var(--paper-2);padding:12px}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border:1px solid var(--rule-2);background:var(--paper-2)}
+.pillar{padding:22px 20px;border-right:1px solid var(--rule-2)}
+.pillar:last-child{border-right:0}
+.pillar .dot{width:10px;height:10px;background:var(--accent);margin-bottom:12px;display:block;box-shadow:0 0 12px var(--accent)}
+.pillar h3{font:700 18px/1.15 var(--display);margin:0 0 8px;color:var(--ink)}
+.pillar p{font:400 15px/1.5 var(--serif);color:var(--ink-2);margin:0}
+@media(max-width:900px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.pillar{border-right:0;border-bottom:1px solid var(--rule-2)}.pillar:nth-child(2n){border-right:0}.pillar:nth-last-child(-n+2){border-bottom:0}.venn{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:560px){.pillars{grid-template-columns:minmax(0,1fr)}.pillar{border-bottom:1px solid var(--rule-2)}.pillar:last-child{border-bottom:0}}
+
+/* ======= METHOD ======= */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:32px;border:1px solid var(--rule-2);background:var(--paper-2)}
+.step{padding:22px 20px;border-right:1px solid var(--rule-2);position:relative}
+.step:last-child{border-right:0}
+.step .n{font:800 36px/1 var(--display);color:var(--accent);margin-bottom:10px;display:block;text-shadow:0 0 18px rgba(0,255,136,.35)}
+.step h3{font:700 17px/1.15 var(--display);margin:0 0 6px;color:var(--ink)}
+.step p{font:400 14.5px/1.5 var(--serif);color:var(--ink-2);margin:0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{border-right:0;border-bottom:1px solid var(--rule-2)}.step:nth-child(2n){border-right:0}.step:last-child{border-bottom:0}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}.step{border-bottom:1px solid var(--rule-2)}.step:last-child{border-bottom:0}}
+
+/* ======= APPLICATIONS ======= */
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:28px}
+.app{padding:22px 0 24px;border-top:3px solid var(--accent)}
+.app h3{font:700 20px/1.18 var(--display);margin:0 0 8px;color:var(--ink)}
+.app p{font:italic 400 16px/1.45 var(--serif);color:var(--ink-2);margin:0 0 10px}
+.app small{font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.who{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:28px;padding-top:16px;border-top:1px solid var(--rule-2)}
+.who span{font:500 13.5px/1 var(--sans);color:var(--ink);padding:6px 0;border-bottom:1px dotted var(--rule-2);min-width:180px;flex:1 1 180px}
+@media(max-width:900px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.apps{grid-template-columns:minmax(0,1fr)}}
+
+/* ======= RESEARCH POSTS ======= */
+.posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 20px;margin-top:22px}
+.post{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--rule);padding-bottom:16px}
+.post .thumb{aspect-ratio:3/2;overflow:hidden;background:var(--paper-2);margin:0 0 8px;border:1px solid var(--rule-2);position:relative}
+.post .thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,255,136,0);transition:box-shadow .2s;pointer-events:none}
+.post:hover .thumb::after{box-shadow:inset 0 0 0 1px var(--accent)}
+.post .thumb img,.post .thumb svg{width:100%;height:100%;object-fit:cover;display:block}
+.post .k{color:var(--accent);margin-bottom:0}
+.post h3{font:700 17px/1.2 var(--display);margin:0;color:var(--ink);transition:color .15s;letter-spacing:-.005em}
+.post p{display:none}
+.post .more{font:500 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin-top:auto;padding-top:8px}
+.post:hover h3{color:var(--accent)}
+.post:hover .more{color:var(--accent)}
+@media(max-width:900px){.posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}}
+@media(max-width:820px){.post h3{font-size:15.5px;line-height:1.22}.post .k{font-size:10px;letter-spacing:.1em}.post .more{font-size:9.5px}}
+@media(max-width:380px){.posts{gap:14px 10px}.post h3{font-size:14.5px}}
+
+/* ======= GLOSSARY ======= */
+.gl-top{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between;margin-top:8px}
+.gl-top label{font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--mute);display:grid;gap:6px}
+#q{font:16px/1.4 var(--serif);min-height:42px;padding:0 14px;background:var(--paper-2);color:var(--ink);border:1px solid var(--rule-2);width:min(100%,340px)}
+#q:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:28px}
+.term{padding:16px 0;border-bottom:1px solid var(--rule)}
+.term b{font:700 17px/1.15 var(--display);color:var(--ink);display:block;margin-bottom:4px}
+.term p{font:italic 400 15px/1.45 var(--serif);color:var(--ink-2);margin:0}
+@media(max-width:760px){.terms{grid-template-columns:minmax(0,1fr)}#q{width:100%}}
+
+/* ======= ABOUT ======= */
+.fd{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:start;margin-top:12px}
+.photo{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:2px solid var(--accent);background:var(--paper-2);padding:0;border-radius:50%;box-shadow:0 0 0 6px var(--paper),0 0 0 7px rgba(0,255,136,.25),0 20px 60px -20px rgba(0,255,136,.55)}
+.about-name{font:800 clamp(28px,3.6vw,40px)/1.05 var(--display);margin:0 0 .15em;color:var(--ink);letter-spacing:-.005em}
+.role{font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.18em;color:var(--accent);margin-bottom:18px}
+.fd p{font:400 16.5px/1.6 var(--serif);color:var(--ink-2);max-width:62ch}
+.fd p:first-of-type{font-style:italic;color:var(--ink);font-size:18px}
+@media(max-width:760px){.fd{grid-template-columns:minmax(0,1fr)}.photo{max-width:260px;margin:0 auto}}
+
+/* ======= JOIN / NEWSLETTER ======= */
+.join{background:var(--accent);color:var(--accent-ink);border-top:1px solid var(--accent-dark)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:56px 0}
+.join .k{color:var(--accent-ink);margin-bottom:12px;opacity:.75;font-family:var(--mono)}
+.join h2{color:var(--accent-ink);font:italic 800 clamp(30px,3.6vw,42px)/1.05 var(--display);margin:0 0 10px}
+.join p{font:italic 400 17.5px/1.5 var(--serif);color:var(--accent-ink);max-width:46ch;margin:0;opacity:.85}
+form{display:flex;flex-wrap:wrap;gap:10px}
+form input{flex:1 1 220px;font:16px/1.3 var(--serif);min-height:48px;padding:0 16px;background:var(--accent-ink);color:var(--accent);border:1px solid var(--accent-ink)}
+form input::placeholder{color:rgba(0,255,136,.5)}
+form input:focus{outline:2px solid var(--accent-ink);outline-offset:-1px}
+form button{min-height:48px;padding:0 24px;background:var(--accent-ink);color:var(--accent);border:1px solid var(--accent-ink);font:700 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;cursor:pointer}
+form button:hover{background:#1a1a1a;color:var(--accent)}
+#msg{width:100%;font:italic 500 15px/1.4 var(--serif);color:var(--accent-ink);min-height:1.5em;margin:4px 0 0;opacity:.85}
+@media(max-width:820px){.join .wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding:40px 0}}
+@media(max-width:600px){form button{flex:1 1 100%}}
+
+/* ======= READER OVERLAY ======= */
+#reader{position:fixed;inset:0;z-index:20;background:var(--paper);overflow-y:auto}
+#reader[hidden]{display:none}
+.rbar{position:sticky;top:0;z-index:2;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;gap:12px;height:48px;padding:0 clamp(16px,4vw,40px)}
+.rbar .issue{font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.18em}
+.rbar .issue em{font-style:normal;opacity:.7;margin-left:10px;font-weight:500}
+#rclose{margin-left:auto;background:var(--accent-ink);border:1px solid var(--accent-ink);color:var(--accent);font:700 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;padding:8px 14px;cursor:pointer}
+#rclose:hover{background:#1a1a1a}
+#rbody{display:block;max-width:760px;margin:0 auto;padding:40px clamp(16px,4vw,24px) 90px}
+#rbody.wide{max-width:1040px}
+#rbody .k{color:var(--accent);margin-bottom:10px}
+#rbody h1{font:italic 800 clamp(32px,5vw,52px)/1.03 var(--display);margin:.1em 0 .25em;color:var(--ink);letter-spacing:-.015em}
+#rbody .dek{font:italic 400 clamp(19px,2vw,22px)/1.35 var(--serif);color:var(--ink-2);margin:0 0 18px;max-width:44ch}
+.meta{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--mute);margin:0 0 28px;padding-bottom:14px;border-bottom:1px solid var(--rule-2)}
+.rthumb{aspect-ratio:3/2;overflow:hidden;margin:0 0 10px;border:1px solid var(--rule-2);background:var(--paper-2)}
+.rthumb img,.rthumb svg{width:100%;height:100%;object-fit:cover;display:block}
+.rcap{font:italic 400 13.5px/1.4 var(--serif);color:var(--mute);margin:0 0 32px;padding-bottom:12px;border-bottom:1px solid var(--rule-2)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 36px;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.figs div{padding:18px 20px;border-right:1px solid var(--rule-2)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font:800 30px/1.05 var(--display);color:var(--accent);margin-bottom:6px;letter-spacing:-.01em;text-shadow:0 0 18px rgba(0,255,136,.35)}
+.figs span{display:block;font:italic 400 13.5px/1.4 var(--serif);color:var(--ink-2)}
+.prose p,.prose li{font:400 18px/1.68 var(--serif);color:var(--ink);max-width:62ch}
+.prose p:first-of-type::first-letter{font:800 52px/.9 var(--display);color:var(--accent);float:left;padding:4px 10px 0 0;margin-top:2px;text-shadow:0 0 20px rgba(0,255,136,.45)}
+.prose h3{font:700 22px/1.2 var(--display);margin:1.6em 0 .4em;color:var(--ink)}
+.prose ul{padding-left:1.2em;max-width:62ch}
+.prose li{margin-bottom:.5em}
+.prose b{font-weight:700;color:var(--accent)}
+.src,.more-list{margin-top:40px;padding-top:20px;border-top:3px double var(--rule-2)}
+.src h4,.more-list h4{font:700 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.18em;color:var(--accent);margin:0 0 14px}
+.src ol{padding-left:18px;margin:0}
+.src li{font:italic 400 14px/1.5 var(--serif);color:var(--ink-2);margin-bottom:8px}
+.src a{color:var(--accent);text-decoration:none}
+.src a:hover{text-decoration:underline}
+.more-list a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;font:700 17px/1.25 var(--display);text-decoration:none;border-bottom:1px solid var(--rule);color:var(--ink)}
+.more-list a::after{content:"\2192";color:var(--accent);font-weight:400}
+.more-list a:hover{color:var(--accent)}
+@media(max-width:600px){.figs{grid-template-columns:minmax(0,1fr)}.figs div{border-right:0;border-bottom:1px solid var(--rule-2)}.figs div:last-child{border-bottom:0}}
+
+/* Tool reader */
+.tlay{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;align-items:start;margin-top:8px}
+.tform{display:grid;gap:14px;background:var(--paper-2);border:1px solid var(--rule-2);padding:22px}
+.fld{display:grid;gap:6px}.fld>span:first-child{font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ink)}
+.fld small{font:italic 400 13px/1.4 var(--serif);color:var(--mute)}
+.inp{display:flex;align-items:center;border:1px solid var(--rule-2);background:var(--paper);padding:0 12px}
+.inp i{font-style:normal;color:var(--mute);font-family:var(--mono);font-size:14px}
+.inp input{flex:1;min-height:44px;border:0;background:transparent;color:var(--ink);font:16px var(--serif);padding:0 6px;width:100%}
+.inp input:focus{outline:none}.inp:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.fld select{min-height:44px;border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);font:16px var(--serif);padding:0 10px}
+.flab{font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;margin:4px 0 0;color:var(--ink)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:2px 10px;align-items:center;font:500 13px var(--sans)}
+.sl span{grid-column:1/-1}.sl input{width:100%;accent-color:var(--accent);height:28px}.sl output{font:700 14px/1 var(--mono);text-align:right;color:var(--accent)}
+.tbig{background:var(--accent);color:var(--accent-ink);padding:26px}
+.tbig span{display:block;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;opacity:.75}
+.tbig b{display:block;font:italic 800 clamp(40px,6vw,56px)/1 var(--display);margin:8px 0;color:var(--accent-ink)}
+.tbig b em{font-style:italic;font-size:.45em;opacity:.75}
+.tbig small{font:italic 14px var(--serif)}
+.tbig b.neg{color:var(--sell)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.kpis div{background:var(--paper-2);border:1px solid var(--rule-2);padding:14px}
+.kpis span{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+.kpis b{display:block;font:800 22px/1.1 var(--display);color:var(--accent);margin-top:4px}
+#tbody h4{font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--accent);margin:26px 0 12px}
+.tbl{width:100%;border-collapse:collapse;font:14.5px/1.4 var(--serif)}
+.tbl th,.tbl td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mute);border-bottom:1px solid var(--accent)}
+.tbl tr.hl td{font-weight:700;background:var(--paper-3)}
+.neg{color:var(--sell)}
+.fine{font:italic 13.5px/1.5 var(--serif);color:var(--mute)}
+.warn{background:var(--paper-3);border:1px solid var(--rule-2);padding:16px;font:italic 15px/1.5 var(--serif);color:var(--ink-2)}
+.tact{margin:18px 0}
+.tbtn{min-height:44px;padding:0 22px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);font:700 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;cursor:pointer}
+.tbtn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.meth{margin-top:18px;border-top:1px solid var(--rule-2);padding-top:8px}
+.meth summary{cursor:pointer;font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--accent);min-height:40px;display:flex;align-items:center}
+.meth p{font:italic 15px/1.5 var(--serif);color:var(--mute)}
+.split{display:flex;height:14px;overflow:hidden;margin:16px 0 8px;border:1px solid var(--rule-2)}.split i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 12px/1 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:middle}
+.bars{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 80px 30px;gap:10px;align-items:center;font:14px/1.3 var(--serif);color:var(--ink)}
+.brow div{height:8px;background:var(--rule-2);overflow:hidden}
+.brow i{display:block;height:100%;background:var(--accent)}
+.brow b{text-align:right;font-weight:700;color:var(--accent)}
+.inds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ind{display:flex;flex-direction:column;gap:4px;background:var(--paper-2);border:1px solid var(--rule-2);padding:18px}
+.ind .il{font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ink)}
+.ind b{font:800 32px/1.1 var(--display);color:var(--accent);text-shadow:0 0 14px rgba(0,255,136,.3)}
+.ind .ip{font:italic 14px var(--serif);color:var(--ink-2)}
+.id{font:italic 12.5px var(--serif);color:var(--mute)}
+.ind a,.co a{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-top:auto;padding-top:8px;text-decoration:none}
+.ind a:hover,.co a:hover{text-decoration:underline}
+.dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.dir-card{display:flex;flex-direction:column;gap:10px;background:var(--paper-2);border:1px solid var(--rule-2);padding:18px 20px;transition:border-color .15s,box-shadow .15s}
+.dir-card:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 36px -18px rgba(0,255,136,.55)}
+.dir-card header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule-2);padding-bottom:10px}
+.dir-tk{display:flex;flex-direction:column;gap:2px}
+.dir-tk b{font:800 22px/1 var(--display);color:var(--accent);letter-spacing:.02em}
+.dir-tk small{font:500 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.dir-sector{font:500 10.5px/1.1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink);background:var(--paper-3);border:1px solid var(--rule-2);padding:6px 9px;text-align:right;max-width:140px}
+.dir-card h4{font:700 16px/1.2 var(--display);color:var(--ink);margin:0}
+.dir-hq{font:italic 12.5px/1.3 var(--serif);color:var(--mute);margin:0}
+.dir-angle{font:italic 14.5px/1.45 var(--serif);color:var(--ink-2);margin:0}
+.dir-filings{display:grid;gap:4px;margin:4px 0 0;padding:10px 0 0;border-top:1px solid var(--rule-2);font:14px/1.3 var(--serif)}
+.dir-filings div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px;align-items:center}
+.dir-filings dt{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin:0}
+.dir-filings dd{margin:0;color:var(--ink)}
+.dir-more{font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-top:auto;padding-top:8px;text-decoration:none}
+.dir-more:hover{text-decoration:underline}
+@media(max-width:600px){.dir-grid{grid-template-columns:minmax(0,1fr)}}
+.cos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.co{display:flex;flex-direction:column;gap:10px;background:var(--paper-2);border:1px solid var(--rule-2);padding:20px}
+.coh{display:flex;justify-content:space-between;align-items:baseline}
+.coh b{font:800 22px/1.1 var(--display);color:var(--ink)}
+.coh span{font:500 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.cm{display:grid;gap:8px}
+.cm div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;border-bottom:1px dotted var(--rule-2);padding-bottom:6px}
+.cm span{font:italic 14px var(--serif);color:var(--mute)}
+.cm b{font:800 18px/1.1 var(--display);color:var(--accent)}
+.cm small{grid-column:1/-1;font:italic 12.5px var(--serif);color:var(--mute)}
+.co p{font:italic 14.5px/1.5 var(--serif);margin:0;color:var(--ink-2)}
+.tagok{display:inline-block;font:700 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;background:var(--accent);color:var(--accent-ink);padding:3px 8px;margin-right:4px}
+.soonbox{background:var(--paper-2);border:1px solid var(--rule-2);padding:24px;color:var(--ink-2)}
+@media(max-width:860px){.tlay{grid-template-columns:minmax(0,1fr);gap:24px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ======= FOOTER ======= */
+footer{background:#050505;color:#8A8A8A;padding:48px 0 32px;border-top:4px solid var(--accent)}
+footer .grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:36px}
+footer .wordmark .box{font-size:28px;padding:7px 16px 8px}
+footer h4{font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.18em;color:var(--accent);margin:0 0 14px}
+footer a{display:block;text-decoration:none;color:#9E9E9E;padding:5px 0;font:italic 15px/1.3 var(--serif)}
+footer a:hover{color:var(--accent);text-decoration:none}
+footer .tag{margin-top:14px;font:italic 400 15px/1.5 var(--serif);color:#B5B5B5;max-width:36ch}
+footer .fine{border-top:1px solid #1A1A1A;margin-top:36px;padding-top:20px;font:italic 400 13px/1.55 var(--serif);color:#6A6A6A}
+@media(max-width:760px){footer .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<!-- ============ MASTHEAD ============ -->
+<div class="top-strap"><div class="wrap">
+<span class="issue">Weekly edition<em id="issue-date">December 21st 2026</em></span>
+<span class="spacer"></span>
+<a href="#join">Subscribe</a>
+<a href="#about">About</a>
+</div></div>
+
+<header class="masthead"><div class="wrap">
+<div class="sideL"><b>Est. 2026</b>The Science of Financial and Economic Intelligence</div>
+<a class="wordmark" href="#top" aria-label="AINomics home"><span class="box"><b>AI</b>Nomics</span></a>
+<div class="sideR"><a class="cta" href="#join">Subscribe</a></div>
+</div></header>
+
+<nav class="main" aria-label="Main"><div class="wrap">
+<a class="hot" href="#news">The week</a>
+<a href="#tools">Tools</a>
+<a href="#discipline">The discipline</a>
+<a href="#method">Method</a>
+<a href="#applications">Applications</a>
+<a href="#research">Research</a>
+<a href="#glossary">Glossary</a>
+<a href="#about">About</a>
+</div></nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" style="border-top:0;padding:0">
+<div class="wrap">
+<div>
+<div class="cover-k">Live · Cover</div>
+<h1>The Science of <em>Financial</em> and <em>Economic</em> Intelligence</h1>
+<p class="tag">Where artificial intelligence, data science, finance and economics meet, to understand markets, predict outcomes and decide well.</p>
+<p>AINomics is a new discipline for a new market: one shaped by machine learning and alternative data, but still answerable to economic reality. We publish weekly news with our take, long-form research, and free calculators built on public data.</p>
+<div class="row"><a class="btn p" href="#news">Read this week</a><a class="btn" href="#discipline">What is AINomics?</a></div>
+</div>
+<figure class="heat-wrap">
+<div class="heat" id="heat" role="img" aria-label="Animated heatmap of market signals, cells shifting from cool blue to hot red"></div>
+<div class="scale"></div>
+<figcaption><span>Risk-off</span><span>Market conditions</span><span>Risk-on</span></figcaption>
+</figure>
+</div>
+</section>
+
+<!-- ============ NEWS ============ -->
+<section id="news"><div class="wrap">
+<div class="section-head">
+<div>
+<span class="eyebrow">AINomics in the News · New every Monday</span>
+<h2>Where Models Meet Markets</h2>
+<p class="lede">Three articles a week where AI, data science, finance and economics meet. To understand markets, predict outcomes and decide well.</p>
+</div>
+<div class="issue-line"><b>Weekly issue</b><br><span id="issue-label">Week of December 21st, 2026</span></div>
+</div>
+<div class="weeks scroll" id="weeks" role="tablist" aria-label="Weekly issues"></div>
+<div class="nlist" id="nlist"></div>
+</div></section>
+
+<!-- ============ TOOLS ============ -->
+<section id="tools"><div class="wrap">
+<div class="section-head">
+<span class="eyebrow">Free, no sign-up</span>
+<h2>Calculators &amp; tools</h2>
+<p class="lede">Interactive intelligence tools built on public data and transparent methods.</p>
+</div>
+<div class="tlist" id="tlist"></div>
+</div></section>
+
+<!-- ============ DISCIPLINE ============ -->
+<section id="discipline"><div class="wrap">
+<div class="venn">
+<div>
+<span class="eyebrow" style="display:block;font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.2em;color:var(--accent);margin-bottom:10px">The discipline</span>
+<h2>Four fields, one discipline</h2>
+<p class="lede">Economics explains why markets move. Finance prices what that movement is worth. Data science measures it. Artificial intelligence finds the patterns no single field can see alone. AINomics is where they meet.</p>
+<p style="font:400 17px/1.6 var(--serif);color:var(--ink-2);max-width:56ch">Instead of treating forecasting, risk and policy as separate specialties, AINomics treats them as one problem: turning vast, noisy information into decisions that hold up in the real world.</p>
+</div>
+<img src="venn.svg" width="1000" height="1000" alt="Four overlapping circles labelled Artificial Intelligence, Data Science, Finance and Economics, with AINomics at the centre">
+</div>
+<div class="pillars" id="pillars"></div>
+</div></section>
+
+<!-- ============ METHOD ============ -->
+<section id="method"><div class="wrap">
+<div class="section-head">
+<span class="eyebrow">Method</span>
+<h2>The AINomics method</h2>
+<p class="lede">A repeatable path from raw information to an intelligent decision, with a feedback loop that keeps models honest.</p>
+</div>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<!-- ============ APPLICATIONS ============ -->
+<section id="applications"><div class="wrap">
+<div class="section-head">
+<span class="eyebrow">Applications</span>
+<h2>What AINomics is used for</h2>
+<p class="lede">The same toolkit answers questions across markets, companies and economies.</p>
+</div>
+<div class="apps" id="apps"></div>
+</div></section>
+
+<!-- ============ RESEARCH ============ -->
+<section id="research"><div class="wrap">
+<div class="section-head">
+<span class="eyebrow">Research &amp; insights</span>
+<h2>Working papers and briefings</h2>
+<p class="lede">Explainers, working papers and market briefings from the AINomics perspective.</p>
+</div>
+<div class="posts" id="posts"></div>
+</div></section>
+
+<!-- ============ GLOSSARY ============ -->
+<section id="glossary"><div class="wrap">
+<div class="section-head" style="border-bottom:0;padding-bottom:0;margin-bottom:0">
+<span class="eyebrow">Glossary</span>
+<h2>The AINomics glossary</h2>
+<p class="lede">The working vocabulary of the field.</p>
+</div>
+<div class="gl-top">
+<span></span>
+<label>Search terms<input id="q" type="search" placeholder="e.g. nowcasting"></label>
+</div>
+<div class="terms" id="terms"></div>
+</div></section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about"><div class="wrap">
+<div class="section-head">
+<span class="eyebrow">About</span>
+<h2>About AINomics</h2>
+<p class="lede">AINomics is building the study and practice of financial and economic intelligence: using artificial intelligence and data science to understand markets, predict outcomes and make better financial decisions.</p>
+</div>
+<div class="fd">
+<div><img class="photo" src="michael.jpg" width="640" height="640" alt="Michael Taglia"></div>
+<div>
+<h3 class="about-name">Michael Taglia</h3>
+<div class="role">Founder, AINomics</div>
+<p>Michael Taglia founded AINomics to unite the four fields shaping the future of markets, money and the global economy: artificial intelligence, data science, finance and economics.</p>
+<p>He graduated magna cum laude in economics from Virginia Tech in 2026, completing his degree in just three years, and studied data analytics alongside his economics coursework. He is now pursuing a Master's in Data Science and Analytics with a concentration in Finance at Georgetown University.</p>
+<p>His work is applied, not theoretical. As founder of RideHoppy, a community ride-sharing platform built for campus organisations, he designed a predictive demand forecasting model that used two years of historical ride data to size the driver fleet and position drivers across campus for home football games. The model weighed kickoff time, opponent, weather and holidays, and helped cut passenger wait times and idle driver capacity.</p>
+<p>AINomics reflects that approach: clear thinking, real evidence and intelligent models that help people understand markets and make better financial decisions.</p>
+</div>
+</div>
+</div></section>
+
+<!-- ============ WHO READS US ============ -->
+<section id="readers"><div class="wrap">
+<div class="section-head">
+<span class="eyebrow">Built for</span>
+<h2>Who reads us</h2>
+<p class="lede">Investors, economists, founders and policymakers who want signal, not hype.</p>
+</div>
+<div class="who" id="who"></div>
+</div></section>
+
+<!-- ============ JOIN ============ -->
+<section class="join" id="join"><div class="wrap">
+<div>
+<div class="k">Subscribe</div>
+<h2>The AINomics Briefing</h2>
+<p>A weekly read on where artificial intelligence and data are changing markets, money and the economy. Plain language, real data, no hype.</p>
+</div>
+<form id="f">
+<input id="email" type="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+<button type="submit">Subscribe</button>
+<p id="msg" role="status"></p>
+</form>
+</div></section>
+
+<!-- ============ READER OVERLAY ============ -->
+<div id="reader" hidden role="dialog" aria-label="Article">
+<div class="rbar"><span class="issue">AINomics<em>Weekly edition</em></span><button id="rclose" type="button">← Back</button></div>
+<article id="rbody"></article>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer><div class="wrap">
+<div class="grid">
+<div>
+<span class="wordmark"><span class="box"><b>AI</b>Nomics</span></span>
+<p class="tag">The Science of Financial and Economic Intelligence.</p>
+</div>
+<div><h4>Discipline</h4><a href="#discipline">Four pillars</a><a href="#method">Method</a><a href="#applications">Applications</a></div>
+<div><h4>Learn</h4><a href="#news">AINomics in the News</a><a href="#tools">Calculators &amp; Tools</a><a href="#research">Research</a><a href="#glossary">Glossary</a><a href="#join">Briefing</a></div>
+<div><h4>Company</h4><a href="#about">About</a><a href="#join">Contact</a><a href="#join">Partnerships</a></div>
+</div>
+<div class="fine">© 2026 AINomics. Content is for educational and research purposes only and is not investment, legal or tax advice.</div>
+</div></footer>
+
+<script src="articles.js"></script>
+<script src="news.js"></script>
+<script src="companies.js"></script>
+<script src="tools-meta.js" onerror="void 0"></script>
+<script src="tools.js"></script>
+<script>
+{
+/* ---- photo registry ---- */
+const PHOTOS={fed:1,markets:1,chips:1,jobs:1,retail:1,global:1,energy:1,inflation:1,risk:1,debt:1,spending:1,productivity:1,governance:1};
+const ARTICLE_PHOTOS={
+  "what-is-ainomics":"article-ainomics.jpg",
+  "can-language-models-read-the-fed":"article-fed-nlp.jpg",
+  "nowcasting-alternative-data":"article-nowcasting.jpg",
+  "prediction-is-not-explanation":"article-prediction.jpg"
+};
+
+/* ---- fallback SVG art (terminal palette) ---- */
+const INK='#0A0A0A',NEON='#00FF88',FLAG='#FFDD00',SELL='#FF3B3B',MONO='#EAEAEA';
+const ART={
+fed:()=>`<rect width="320" height="180" fill="${INK}"/><path d="M88 72 L160 40 L232 72 Z" fill="${NEON}"/><rect x="92" y="74" width="136" height="8" fill="${NEON}"/>${[0,1,2,3,4].map(i=>`<rect x="${102+i*24}" y="86" width="14" height="52" fill="${NEON}"/>`).join('')}<rect x="82" y="140" width="156" height="10" fill="${NEON}"/>`,
+productivity:()=>`<rect width="320" height="180" fill="${INK}"/><path d="M40 150 L120 90 L180 120 L280 40" stroke="${NEON}" stroke-width="5" fill="none"/><circle cx="280" cy="40" r="7" fill="${NEON}"/>`,
+chips:()=>`<rect width="320" height="180" fill="${INK}"/>${[0,1,2,3,4].map(i=>`<rect x="${124+i*16}" y="28" width="6" height="16" fill="${NEON}"/><rect x="${124+i*16}" y="136" width="6" height="16" fill="${NEON}"/><rect x="98" y="${54+i*16}" width="16" height="6" fill="${NEON}"/><rect x="206" y="${54+i*16}" width="16" height="6" fill="${NEON}"/>`).join('')}<rect x="114" y="44" width="92" height="92" fill="${NEON}"/><rect x="134" y="64" width="52" height="52" fill="${INK}"/>`,
+governance:()=>`<rect width="320" height="180" fill="${INK}"/><circle cx="160" cy="80" r="22" fill="${NEON}"/><path d="M120 150 Q120 100 160 100 Q200 100 200 150 Z" fill="${NEON}"/><rect x="36" y="150" width="248" height="8" fill="${NEON}"/>`,
+retail:()=>`<rect width="320" height="180" fill="${INK}"/><path d="M60 50 L96 50 L116 118 L220 118 L236 70 L108 70" stroke="${NEON}" stroke-width="7" fill="none" stroke-linejoin="round"/><circle cx="132" cy="140" r="9" fill="${NEON}"/><circle cx="208" cy="140" r="9" fill="${NEON}"/>`,
+jobs:()=>`<rect width="320" height="180" fill="${INK}"/>${[0,1,2,3,4].map(i=>`<circle cx="${64+i*48}" cy="78" r="12" fill="${NEON}"/><path d="M${44+i*48} 140 Q${44+i*48} 98 ${64+i*48} 98 Q${84+i*48} 98 ${84+i*48} 140 Z" fill="${NEON}"/>`).join('')}<rect x="30" y="148" width="260" height="4" fill="${FLAG}"/>`,
+global:()=>`<rect width="320" height="180" fill="${INK}"/><circle cx="160" cy="90" r="62" fill="none" stroke="${NEON}" stroke-width="3"/><ellipse cx="160" cy="90" rx="30" ry="62" fill="none" stroke="${MONO}" stroke-width="2"/><path d="M98 90 H222 M108 60 H212 M108 120 H212" stroke="${MONO}" stroke-width="2"/>`,
+markets:()=>`<rect width="320" height="180" fill="${INK}"/>${[[50,110,NEON],[88,70,NEON],[126,95,SELL],[164,55,NEON],[202,80,SELL],[240,40,NEON]].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="18" height="${150-y}" fill="${c}"/>`).join('')}`,
+debt:()=>`<rect width="320" height="180" fill="${INK}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${54+i*36}" y="${140-(i+1)*17}" width="26" height="${(i+1)*17}" fill="${NEON}"/>`).join('')}<rect x="40" y="140" width="240" height="4" fill="${MONO}"/>`,
+energy:()=>`<rect width="320" height="180" fill="${INK}"/><path d="M84 160 L104 40 L124 160 M90 120 H118 M96 80 H112 M72 60 H136" stroke="${NEON}" stroke-width="5" fill="none"/>`,
+inflation:()=>`<rect width="320" height="180" fill="${INK}"/><text x="160" y="118" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="800" font-size="90" fill="${NEON}">%</text>`,
+risk:()=>`<rect width="320" height="180" fill="${INK}"/><path d="M160 34 L232 150 L88 150 Z" fill="${SELL}" stroke="${FLAG}" stroke-width="3"/><rect x="154" y="72" width="12" height="44" fill="${INK}"/><circle cx="160" cy="130" r="6" fill="${INK}"/>`,
+spending:()=>`<rect width="320" height="180" fill="${INK}"/><rect x="60" y="60" width="200" height="90" rx="4" fill="${NEON}"/><rect x="80" y="80" width="80" height="12" fill="${INK}"/><rect x="80" y="104" width="140" height="6" fill="${INK}" opacity=".5"/><rect x="80" y="118" width="100" height="6" fill="${INK}" opacity=".5"/>`
+};
+const art=t=>PHOTOS[t]
+  ? `<img src="images/${t}.jpg" alt="" loading="lazy">`
+  : `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(ART[t]||ART.global)()}</svg>`;
+
+/* ---- pillars ---- */
+const pillars=[
+['Artificial intelligence','Machine learning, large language models and agents that detect patterns, read unstructured text and reason over complex systems.'],
+['Data science','The statistics, engineering and alternative data that turn raw signals, from prices to satellite images, into clean, testable evidence.'],
+['Finance','Valuation, portfolio construction, risk and capital markets: where predictions become prices, positions and returns.'],
+['Economics','Theory and causal reasoning about incentives, cycles and policy that keeps models grounded in how economies actually work.']];
+document.getElementById('pillars').innerHTML=pillars.map(([t,d])=>`<div class="pillar"><div class="dot"></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* ---- method steps ---- */
+const steps=[
+['Observe','Gather market, macro and alternative data: prices, filings, news, sentiment, supply chains, satellites.'],
+['Structure','Clean, align and engineer features so signals are comparable across time and sources.'],
+['Model','Combine economic theory with machine learning to explain and forecast, not just fit.'],
+['Decide','Translate forecasts into allocations, prices, policies and risk limits with clear confidence ranges.'],
+['Learn','Measure outcomes against predictions, detect regime shifts and retrain. The loop never stops.']];
+document.getElementById('steps').innerHTML=steps.map(([t,d],i)=>`<div class="step"><span class="n">${(i+1).toString().padStart(2,'0')}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* ---- applications ---- */
+const apps=[
+['Market forecasting','Predict price, volatility and liquidity using models that blend fundamentals, flows and sentiment.','Equities, rates, FX, commodities, crypto'],
+['Economic nowcasting','Estimate GDP, inflation and jobs in real time, weeks before official releases.','High-frequency and alternative data'],
+['Risk intelligence','Spot stress, contagion and tail risk early with anomaly detection and scenario simulation.','Credit, counterparty, systemic risk'],
+['Decision intelligence','Give executives forecasts with confidence ranges for pricing, hiring, capital and expansion.','Corporate strategy and FP&A'],
+['Policy analysis','Simulate the effects of rate changes, taxes and regulation on households, firms and markets.','Central banks, governments, think tanks'],
+['Text and sentiment','Read earnings calls, filings, news and central-bank statements at scale to measure tone and intent.','Language models applied to finance']];
+document.getElementById('apps').innerHTML=apps.map(([t,d,s])=>`<div class="app"><h3>${t}</h3><p>${d}</p><small>${s}</small></div>`).join('');
+document.getElementById('who').innerHTML=['Investors and fund managers','Economists and analysts','Founders and executives','Policymakers','Fintech builders','Students and researchers'].map(w=>`<span>${w}</span>`).join('');
+
+/* ---- research posts ---- */
+const A=window.ARTICLES||[];
+const postArt=slug=>ARTICLE_PHOTOS[slug]?`<img src="images/${ARTICLE_PHOTOS[slug]}" alt="" loading="lazy">`:'';
+document.getElementById('posts').innerHTML=A.map(a=>`<a class="post" href="#${a.slug}"><div class="thumb">${postArt(a.slug)||`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART.markets()}</svg>`}</div><span class="k">${a.kicker}</span><h3>${a.title}</h3><span class="more">${a.read}</span></a>`).join('');
+
+/* ---- news renderer ---- */
+const N=window.NEWS||[];
+const NS=N.flatMap(w=>w.stories.map(s=>({...s,kicker:'AINomics in the News'+(s.section?' · '+s.section:''),date:w.label.replace('Week of ',''),read:Math.max(2,Math.round(s.body.split(/\s+/).length/220))+' min read',stats:[],back:'news',wk:w.week})));
+const ALL=A.map(a=>({...a,back:'research'})).concat(NS);
+const rtime=s=>Math.max(2,Math.round(s.body.split(/\s+/).length/220))+' min read';
+const wkEl=document.getElementById('weeks'),nl=document.getElementById('nlist');
+const issueLabel=document.getElementById('issue-label'),issueDate=document.getElementById('issue-date');
+const showW=i=>{
+  wkEl.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  const wk=N[i];
+  if(wk){
+    if(issueLabel)issueLabel.textContent=wk.label;
+    if(issueDate)issueDate.textContent=wk.label.replace('Week of ','');
+  }
+  nl.innerHTML=(wk?wk.stories:[]).map(s=>`<a class="nitem" href="#${s.slug}"><div class="thumb">${art(s.topic)}</div><span class="sec">${s.section||'AINomics in the News'}</span><h3>${s.title}</h3><span class="rt">${rtime(s)}</span></a>`).join('');
+};
+wkEl.innerHTML=N.map((w,i)=>`<button type="button" role="tab" data-i="${i}">${w.label.replace('Week of ','')}</button>`).join('');
+wkEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showW(+b.dataset.i)});showW(0);
+
+/* ---- tools list ---- */
+const TL=(window.TOOLS&&window.TOOLS.list)||[];
+document.getElementById('tlist').innerHTML=TL.map(t=>`<a class="tcard" href="#tool-${t.id}"><div class="thumb">${art(t.art)}</div><span class="st st-${t.status.split(' ')[0].toLowerCase()}">${t.status}</span><h3>${t.title}</h3><p>${t.dek}</p><span class="who">${t.who}</span></a>`).join('');
+
+/* ---- reader overlay ---- */
+const rd=document.getElementById('reader'),rb=document.getElementById('rbody'),rc=document.getElementById('rclose');let back='research';
+const captionFor=topic=>({
+  fed:'Illustration: skyline of the financial district.',
+  markets:'A trading screen: candlestick chart.',
+  chips:'Nvidia GPUs; the engines of the AI boom.',
+  jobs:'A working team at a shared table.',
+  retail:'A small-business storefront opens.',
+  global:'Earth, from orbit.',
+  energy:'A utility-scale solar farm.',
+  inflation:'Fresh produce in a grocery aisle.',
+  risk:'A laptop charting intraday moves.',
+  debt:'A fan of US one-dollar notes.',
+  spending:'A card tapping a contactless reader.',
+  productivity:'Co-workers at adjacent laptops.',
+  governance:'A corporate meeting in session.'
+})[topic]||'';
+const route=()=>{
+  const tm=location.hash.match(/^#tool-([a-z]+)$/),tt=tm&&TL.find(x=>x.id===tm[1]);rb.classList.toggle('wide',!!tt);
+  if(tt){
+    back='tools';rc.textContent='← Back to tools';
+    rb.innerHTML=`<span class="k">Calculators &amp; Tools · ${tt.status}</span><h1>${tt.title}</h1><p class="dek">${tt.dek}</p><div class="meta">${tt.who}</div><div id="tbody"></div><div class="more-list"><h4>More tools</h4>${TL.filter(x=>x!==tt).map(x=>`<a href="#tool-${x.id}">${x.title}</a>`).join('')}</div>`;
+    try{tt.render(rb.querySelector('#tbody'))}catch(e){rb.querySelector('#tbody').textContent='This tool could not load. Please refresh the page.'}
+    rd.hidden=false;rd.scrollTop=0;document.body.style.overflow='hidden';return
+  }
+  const a=ALL.find(x=>'#'+x.slug===location.hash);
+  if(!a){if(!rd.hidden){rd.hidden=true;document.body.style.overflow=''}return}
+  back=a.back;rc.textContent=back==='news'?'← Back to news':'← Back to research';
+  const more=a.back==='news'?NS.filter(x=>x.wk===a.wk&&x!==a):ALL.filter(x=>x.back==='research'&&x!==a);
+  const hero=a.back==='news'
+    ? (a.topic?`<div class="rthumb">${art(a.topic)}</div><p class="rcap">${captionFor(a.topic)}</p>`:'')
+    : (ARTICLE_PHOTOS[a.slug]?`<div class="rthumb"><img src="images/${ARTICLE_PHOTOS[a.slug]}" alt="" loading="lazy"></div><p class="rcap">Illustration for ${a.title}.</p>`:'');
+  rb.innerHTML=`<span class="k">${a.kicker}</span><h1>${a.title}</h1><p class="dek">${a.dek}</p><div class="meta">${a.date} · ${a.read}</div>${hero}${a.stats.length?`<div class="figs">${a.stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`:''}<div class="prose">${a.body}</div><div class="src"><h4>Sources</h4><ol>${a.sources.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ol></div><div class="more-list"><h4>${a.back==='news'?'More from this week':'More research'}</h4>${more.map(x=>`<a href="#${x.slug}">${x.title}</a>`).join('')}</div>`;
+  rd.hidden=false;rd.scrollTop=0;document.body.style.overflow='hidden'
+};
+addEventListener('hashchange',route);route();
+rc.addEventListener('click',()=>{location.hash=back});
+
+/* ---- glossary ---- */
+const terms=[
+['AINomics','The discipline combining AI, data science, finance and economics to understand markets, predict outcomes and drive intelligent financial decisions.'],
+['Nowcasting','Estimating the present state of the economy, such as current-quarter GDP, before official data is published.'],
+['Alternative data','Non-traditional sources such as satellite imagery, web traffic, card transactions and job postings used to measure economic activity.'],
+['Regime detection','Identifying when markets or economies shift into a different state, such as from expansion to contraction, so models can adapt.'],
+['Sentiment analysis','Using language models to score the tone of news, filings, social posts and speeches.'],
+['Decision intelligence','Turning predictions into recommended actions, with explicit trade-offs and confidence ranges.'],
+['Causal inference','Methods that separate what causes an outcome from what merely correlates with it.'],
+['Backtesting','Testing a model or strategy on historical data to see how it would have performed.'],
+['Overfitting','When a model learns noise in past data and fails on new data; the central risk in financial machine learning.'],
+['Agent-based modeling','Simulating an economy as many interacting agents, such as households, firms and banks, to study emergent behaviour.'],
+['Explainable AI','Techniques that show why a model made a prediction, essential for trust, regulation and accountability.'],
+['Factor model','A model that explains returns through shared drivers such as value, momentum, size or quality.']];
+const tEl=document.getElementById('terms'),q=document.getElementById('q');
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const drawT=()=>{const v=q.value.trim().toLowerCase();const r=terms.filter(([a,b])=>(a+' '+b).toLowerCase().includes(v));tEl.innerHTML=r.length?r.map(([a,b])=>`<div class="term"><b>${a}</b><p>${b}</p></div>`).join(''):`<p style="color:var(--mute);padding:18px 0;font-style:italic">No terms match "${esc(q.value)}".</p>`};
+q.addEventListener('input',drawT);drawT();
+
+/* ---- heatmap: vivid terminal palette (deep navy -> teal -> neon -> yellow -> red) ---- */
+const heat=document.getElementById('heat'),HN=14*8;
+heat.innerHTML='<i></i>'.repeat(HN);
+const cells=[...heat.children],stops=[[11,31,61],[0,162,165],[0,255,136],[255,221,0],[255,59,59]];
+const col=v=>{v=Math.max(0,Math.min(.999,v))*4;const i=Math.floor(v),f=v-i,a=stops[i],b=stops[i+1];return`rgb(${a.map((x,k)=>Math.round(x+(b[k]-x)*f)).join(',')})`};
+let t=0;
+const paint=()=>{cells.forEach((c,i)=>{const x=i%14,y=Math.floor(i/14);const v=.5+.28*Math.sin(x*.55+t)+.22*Math.cos(y*.7-t*.8)+.12*Math.sin((x+y)*.9+t*1.7);c.style.background=col(v)});t+=.3};
+paint();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(paint,1400);
+
+/* ---- newsletter form ---- */
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').textContent='Thank you. Sign-ups open at launch. Your email was not sent from this preview.';e.target.reset()});
+
+/* ---- update issue date from latest week ---- */
+if(N[0]&&issueDate)issueDate.textContent=N[0].label.replace('Week of ','');
+}
+</script>
+
+</body>
+</html>

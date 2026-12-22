@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Vercel__create_deployment",
+      "mcp__Vercel__get_deployment",
+      "mcp__Vercel__list_deployments",
+      "mcp__Vercel__get_project",
+      "mcp__Vercel__list_projects",
+      "mcp__Vercel__list_aliases",
+      "mcp__Vercel__assign_alias",
+      "mcp__Vercel__list_promote_aliases",
+      "mcp__Vercel__request_promote",
+      "mcp__Vercel__get_runtime_errors",
+      "mcp__Vercel__get_runtime_logs",
+      "mcp__Vercel__list_deployment_events",
+      "mcp__Vercel__list_deployment_files",
+      "mcp__Vercel__get_deployment_file_contents",
+
+      "Bash(gh api:*)",
+
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git fetch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git stash:*)",
+      "Bash(git restore --staged:*)",
+
+      "Bash(npm run check)",
+      "Bash(npm install:*)",
+      "Bash(npm ci)"
+    ]
+  }
+}

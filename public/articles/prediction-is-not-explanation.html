@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prediction is not explanation — AINomics</title>
+<meta name="description" content="Why causal economics still matters when models get more powerful.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ainomics.vercel.app/articles/prediction-is-not-explanation">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AINomics">
+<meta property="og:title" content="Prediction is not explanation">
+<meta property="og:description" content="Why causal economics still matters when models get more powerful.">
+<meta property="og:url" content="https://ainomics.vercel.app/articles/prediction-is-not-explanation">
+<meta property="og:image" content="https://ainomics.vercel.app/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-25">
+<meta property="article:publisher" content="https://ainomics.vercel.app">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prediction is not explanation">
+<meta name="twitter:description" content="Why causal economics still matters when models get more powerful.">
+<meta name="twitter:image" content="https://ainomics.vercel.app/og-default.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Red+Hat+Text:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Prediction is not explanation","description":"Why causal economics still matters when models get more powerful.","datePublished":"2026-11-25","dateModified":"2026-11-25","author":{"@type":"Organization","name":"AINomics","url":"https://ainomics.vercel.app"},"publisher":{"@type":"Organization","name":"AINomics","logo":{"@type":"ImageObject","url":"https://ainomics.vercel.app/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ainomics.vercel.app/articles/prediction-is-not-explanation"},"image":"https://ainomics.vercel.app/og-default.png","inLanguage":"en-US"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AINomics","item":"https://ainomics.vercel.app/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://ainomics.vercel.app/#research"},{"@type":"ListItem","position":3,"name":"Prediction is not explanation"}]}</script>
+
+<style>
+:root{color-scheme:dark;--paper:#0A0A0A;--paper-2:#121214;--paper-3:#17171A;--ink:#F2F2F2;--ink-2:#D0D0D0;--mute:#8A8A8A;--rule:#1F1F22;--rule-2:#2A2A2E;--accent:#00FF88;--accent-ink:#0A0A0A;--sell:#FF3B3B;--flag:#FFDD00;--serif:"Source Serif 4",Georgia,serif;--display:"Playfair Display",Georgia,serif;--sans:"Red Hat Text",-apple-system,BlinkMacSystemFont,sans-serif;--mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.strap{background:var(--accent);color:var(--accent-ink);padding:12px 0;font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.15em}
+.strap .wrap{display:flex;justify-content:space-between;align-items:center;max-width:1180px}
+.strap a{color:var(--accent-ink);font-weight:700}
+.strap em{font-style:normal;margin-left:10px;opacity:.75;font-weight:500}
+.mast{border-bottom:1px solid var(--rule);padding:22px 0}
+.mast .wrap{max-width:1180px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.wordmark{color:var(--ink);font:italic 900 32px/1 var(--display)}
+.wordmark .box{display:inline-block;padding:2px 10px;background:var(--accent);color:var(--accent-ink)}
+.nav{color:var(--mute);font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;display:flex;gap:18px;flex-wrap:wrap}
+.nav a{color:var(--mute)}
+.nav a:hover{color:var(--accent)}
+article{padding:48px 0 24px}
+.crumbs{font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--mute);margin-bottom:28px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{color:var(--mute)}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span{opacity:.5}
+.eyebrow{color:var(--accent);font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.18em;margin:0 0 18px}
+h1.title{font:italic 800 clamp(34px,5vw,56px)/1.08 var(--display);color:var(--ink);margin:0 0 20px;letter-spacing:-.01em}
+.dek{font:italic 400 clamp(20px,2.2vw,24px)/1.4 var(--serif);color:var(--ink-2);margin:0 0 28px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:36px}
+.body{font-size:18px;line-height:1.72;color:var(--ink)}
+.body p{margin:0 0 1.2em}
+.body h3{font:italic 800 26px/1.2 var(--display);color:var(--ink);margin:1.8em 0 .6em;letter-spacing:-.005em}
+.body b,.body strong{color:var(--accent);font-weight:700}
+.body ul{padding-left:1.1em;margin:0 0 1.2em}
+.body li{margin:0 0 .5em}
+.body blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:1.4em 0;color:var(--ink-2);font-style:italic}
+.sources{background:var(--paper-2);border:1px solid var(--rule-2);padding:22px 24px;margin:32px 0}
+.sources h4{font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin:0 0 14px}
+.sources ol{margin:0;padding-left:1.2em;font:15px/1.5 var(--serif);color:var(--ink-2)}
+.sources li{margin:0 0 .5em}
+.sources a{color:var(--accent);word-break:break-word}
+.back{display:inline-block;margin:36px 0 0;padding:12px 18px;border:1px solid var(--accent);color:var(--accent);font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em}
+.back:hover{background:var(--accent);color:var(--accent-ink);text-decoration:none}
+.related{border-top:1px solid var(--rule);padding:48px 0 24px;margin-top:48px}
+.related h3{font:italic 700 22px/1.2 var(--display);color:var(--ink);margin:0 0 20px}
+footer{border-top:1px solid var(--rule);margin-top:48px;padding:36px 0;color:var(--mute);font:14px/1.55 var(--serif)}
+footer .wrap{max-width:1180px}
+footer .fine{opacity:.75;margin-top:14px}
+@media(max-width:600px){.nav{display:none}.wrap{padding:0 16px}article{padding:32px 0}}
+</style>
+</head>
+<body>
+
+<div class="strap"><div class="wrap">
+<a href="/">AINomics &middot; Weekly edition<em>The Science of Financial and Economic Intelligence</em></a>
+<a href="/#join">Subscribe</a>
+</div></div>
+
+<header class="mast"><div class="wrap">
+<a class="wordmark" href="/" aria-label="AINomics home"><span class="box"><b>AI</b>Nomics</span></a>
+<nav class="nav" aria-label="Main">
+<a href="/#news">News</a>
+<a href="/#tools">Tools</a>
+<a href="/#discipline">Discipline</a>
+<a href="/#research">Research</a>
+<a href="/#about">About</a>
+</nav>
+</div></header>
+
+<main>
+<article><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+<a href="/">AINomics</a> <span>&rsaquo;</span> <a href="/#research">Research</a> <span>&rsaquo;</span> <span aria-current="page">Prediction is not explanation</span>
+</nav>
+<p class="eyebrow">Methods</p>
+<h1 class="title">Prediction is not explanation</h1>
+<p class="dek">Why causal economics still matters when models get more powerful.</p>
+<div class="meta">
+<span>Published <time datetime="2026-11-25">November 25, 2026</time></span>
+<span>8 min read</span>
+<span>Methods</span>
+</div><section class="body" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:0 0 32px"><div style="padding:18px;border:1px solid #2A2A2E;background:#121214"><b style="display:block;font:italic 800 28px/1.1 var(--display);color:#00FF88;margin:0 0 6px">16.8%</b><span style="font:italic 14.5px/1.4 var(--serif);color:#D0D0D0">U.S. average effective tariff rate in November 2025, the highest since 1935</span></div><div style="padding:18px;border:1px solid #2A2A2E;background:#121214"><b style="display:block;font:italic 800 28px/1.1 var(--display);color:#00FF88;margin:0 0 6px">1976</b><span style="font:italic 14.5px/1.4 var(--serif);color:#D0D0D0">the year the Lucas critique warned that relationships break when policy changes</span></div><div style="padding:18px;border:1px solid #2A2A2E;background:#121214"><b style="display:block;font:italic 800 28px/1.1 var(--display);color:#00FF88;margin:0 0 6px">2021</b><span style="font:italic 14.5px/1.4 var(--serif);color:#D0D0D0">Nobel Prize awarded for using natural experiments to find cause and effect</span></div></section><div class="body">
+<p>Imagine a model that predicts rain with remarkable accuracy. Its secret? It counts how many people are carrying umbrellas on the way to work. More umbrellas, more rain. The correlation is excellent. If you only want to know whether to bring a jacket, the model is genuinely useful.</p>
+<p>Now imagine a city council reads the model and concludes that the cure for flooding is to ban umbrellas.</p>
+<p>That sounds ridiculous, but replace "umbrellas" with "card spending," "job postings" or "the tone of a Fed press conference," and some version of this mistake happens in finance and policy every week. As AI gets better at predicting, the most valuable skill in economics is knowing exactly what prediction cannot do.</p>
+
+<h3>Exhibit A: every model trained before 2025</h3>
+<p>Here is the mistake playing out in real time. For roughly eighty years, American tariffs were low and stable enough that most forecasting models could safely treat them as background noise. Then the rules changed. The Budget Lab at Yale estimated that by November 2025, consumers faced an average effective tariff rate of 16.8 percent, the highest since 1935. After the Supreme Court struck down tariffs imposed under the International Emergency Economic Powers Act in early 2026 and new tariffs replaced some of them, the rate swung sharply. By early April 2026, it was about 11.8 percent, still the highest since the early 1940s outside of 2025.</p>
+<p>Think about what that means for a machine learning model trained on decades of inflation, import and pricing data. It learned how businesses and consumers behave in a world where tariffs barely move. It has almost no examples of how they behave when trade costs jump to Depression-era levels, drop after a court ruling and then jump again within months. The model is not wrong about the past. It is answering a question about a world that no longer exists.</p>
+<p>That problem has a name, and it is fifty years old.</p>
+
+<h3>The Lucas critique: why yesterday's patterns break tomorrow</h3>
+<p>In 1976, economist Robert Lucas made an argument that reshaped macroeconomics and later contributed to his Nobel Prize. The <b>Lucas critique</b> says that relationships estimated from historical data depend on the policies in place when that data was created. Change the policy, and people change their behavior. Change their behavior, and the relationship changes too.</p>
+<p>The textbook example is the Phillips curve. For years the data seemed to show a reliable tradeoff: accept a little more inflation, get a little less unemployment. Policymakers in the late 1960s and 1970s leaned on that tradeoff. Then workers and businesses began expecting higher inflation, wages and prices adjusted, and the tradeoff evaporated. The result was stagflation, the combination of high inflation and high unemployment that the historical data said could not happen.</p>
+<p>The lesson for AI is direct. A model trained on the last twenty years learned the behavior of people living under the last twenty years of rules. When rates, regulation, trade policy or technology shift, the model's beautiful fit to the past turns into a liability, usually at the exact moment someone is relying on it.</p>
+
+<h3>Two different kinds of questions</h3>
+<p>Economists Jon Kleinberg, Jens Ludwig, Sendhil Mullainathan and Ziad Obermeyer drew a famous line in a 2015 paper on "prediction policy problems." Some decisions only need a good forecast. If you are deciding whether to carry an umbrella, you do not care why it will rain. You just need to know whether it will.</p>
+<p>Other decisions require knowing what happens when you step in. A farmer deciding whether a rain dance will end a drought needs to know whether the dance causes rain. No amount of predictive accuracy can answer that, because the question is not "what will happen?" It is "what will happen if I do this?"</p>
+<p>Machine learning is extraordinary at the first kind of question. On its own, it is unreliable at the second. And nearly every important decision in business and policy is the second kind. Should we raise prices? Should the Fed cut rates? Should Congress change tariffs? Should we open in a new market? Every one of those is an intervention, and every intervention changes the world the model learned from.</p>
+
+<h3>Goodhart's law: the model changes what it measures</h3>
+<p>Markets add another layer. Economist Charles Goodhart observed that once a measure becomes a target, it stops being a good measure. In finance, the same thing happens to signals. When enough traders act on a pattern, they trade it away. When the people being measured figure out what is being measured, they adjust.</p>
+<p>A correlation is not a law of nature. It is a temporary arrangement among human beings, and human beings renegotiate constantly, usually without sending a memo.</p>
+
+<h3>The causal revolution economics already won</h3>
+<p>Here is the good news. Economics spent the last forty years building tools for exactly this problem. The 2021 Nobel Prize in economics went to David Card, Joshua Angrist and Guido Imbens for work on <b>natural experiments</b> and causal inference: methods that use real-world events, such as a policy that affects one group but not a similar one next door, to measure what actually causes what.</p>
+<p>The toolkit includes randomized experiments, difference-in-differences designs, instrumental variables and regression discontinuities. Each one is a structured way of asking a deceptively simple question: compared with what? What would have happened without the change?</p>
+<p>Tariffs, awkwardly for everyone who pays them, are a gift to this toolkit. When duties hit some products and countries but not others, and when a court ruling switches them off overnight, economists get exactly the kind of before-and-after comparison that reveals cause and effect. A model that only predicts sees noise. A model built on causal design sees an experiment.</p>
+<p>The most exciting work in AINomics fuses these methods with machine learning. Researchers including Susan Athey, Guido Imbens and Victor Chernozhukov developed approaches such as causal forests and double machine learning, which use AI's flexibility to estimate causal effects instead of mere correlations. The machine does what it does best, handling complexity and huge numbers of variables, while the economic design keeps the answer honest.</p>
+
+<h3>What this looks like in a business</h3>
+<p>Consider two illustrations. A retailer's model notices that customers who receive discount emails spend more, so prediction says to send more emails. Causal analysis asks whether the emails caused the spending, or whether the company simply sent them to customers who were already about to buy. The answer decides whether the program is creating profit or quietly giving away margin.</p>
+<p>A lender's model finds that applicants with certain characteristics default less, so prediction says to approve more of them. Causal thinking asks whether those characteristics reflect real creditworthiness or simply who got approved in the past, which can bake old biases into new decisions.</p>
+
+<h3>So what?</h3>
+<p>Use prediction when you plan to react. Use causal analysis when you plan to act. If your decision changes the world, your model has to understand how the world will respond.</p>
+<p>Our position is clear. More powerful AI makes causal economics more important, not less. Firms that treat machine learning as a substitute for economic reasoning will build models that work beautifully right up until the day they matter. Firms that combine the two will be able to answer the only question executives and policymakers actually care about.</p>
+<p>The tariff era will be studied for decades as a giant natural experiment in trade, prices and behavior. The analysts who learn the most from it will not be the ones with the best predictions of what happens next. They will be the ones who can explain what happens if.</p>
+</div>
+<a class="back" href="/">&larr; Back to AINomics</a>
+</div></article>
+</main>
+
+<footer><div class="wrap">
+<div><b>AINomics</b> &middot; The Science of Financial and Economic Intelligence.</div>
+<div class="fine">&copy; 2026 AINomics. Content is for educational and research purposes only and is not investment, legal or tax advice.</div>
+</div></footer>
+
+</body>
+</html>
